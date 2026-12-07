@@ -421,9 +421,11 @@ f.addEventListener("submit", async e=>{
   if(!ok){ const first=document.querySelector(".field.err"); if(first) first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   if(f.elements.website.value) return; // bot
 
+  // Giữ số 0 đầu và định dạng ngày/giờ: dấu ' buộc Google Sheet hiểu là văn bản
+  const asText=x=>/^[0-9+]/.test(x)?"'"+x:x;
   const data = new URLSearchParams({
-    name:v("name").trim(), contact:v("contact").trim(), unit:v("unit"), referrer:v("referrer"),
-    slotType, visitDate:visitDate?fmt(visitDate):"", visitTime, note:v("note").trim(),
+    name:v("name").trim(), contact:asText(v("contact").trim()), unit:v("unit"), referrer:v("referrer"),
+    slotType, visitDate:visitDate?asText(fmt(visitDate)):"", visitTime:asText(visitTime), note:v("note").trim(),
     lang, page:location.href.split("#")[0], userAgent:navigator.userAgent.slice(0,180)
   });
   const sb=document.getElementById("sb"); sb.disabled=true; sb.textContent=t.sending;
