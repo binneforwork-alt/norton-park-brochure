@@ -2,97 +2,167 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Norton Park E-Brochure</title>
 <meta name="description" content="Norton Park – A Gamuda Land Community. E-brochure: Tiếng Việt, English, 한국어.">
 <meta property="og:title" content="Norton Park E-Brochure">
 <meta property="og:image" content="thumb.jpg">
+<meta name="theme-color" content="#3b2d27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Be+Vietnam+Pro:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Be+Vietnam+Pro:wght@300;400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, premium, the brochure speaks; the page only frames it.
-   IDEA: a leather-bound brochure laid open on a chocolate table under warm light.
-   PICTURE: the flipbook itself, as large as the screen allows.
-   COLOUR and TYPE: Norton Park chocolate #4e3c34, copper #c89a7a, sage #a9ae94, cream #e9e0cc; Marcellus caps + Be Vietnam Pro.
-   LAYOUT: slim header with language pills, book centred, controls under it, other-language covers below. */
-:root{color-scheme:dark;--bg:#4a3931;--bg2:#3b2d27;--ink:#f1e9dc;--mute:#c9b8a6;--cu:#d3a383;--cu2:#9c6f55;--sage:#a9ae94;--cream:#e9e0cc}
+/* VOICE: quiet, premium; the brochure speaks, the page only frames it.
+   IDEA: a brochure laid open on a chocolate table under warm light, with a loupe beside it.
+   PICTURE: the flipbook itself, sized to fill whatever screen it is on.
+   COLOUR and TYPE: Norton Park chocolate, copper, cream; Marcellus caps + Be Vietnam Pro.
+   LAYOUT: one full-height reader (header, book, toolbar), then other languages below. */
+:root{color-scheme:dark;--bg:#4a3931;--bg2:#3b2d27;--bg3:#2b201b;--ink:#f1e9dc;--mute:#c9b8a6;--cu:#d3a383;--line:rgba(211,163,131,.35);
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro','Noto Sans KR','Noto Sans SC',system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;background:var(--bg2);color:var(--ink)}
+body{font:16px/1.5 'Be Vietnam Pro','Noto Sans KR','Noto Sans SC',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-a{color:var(--cu)}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px max(4vw,16px);border-bottom:1px solid rgba(211,163,131,.25)}
-.brand{display:flex;flex-direction:column;line-height:1.1}
-.brand b{font:400 26px/1 Marcellus,serif;letter-spacing:.14em;background:linear-gradient(100deg,#b07b5d,#f0c9ad 45%,#a8735a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand small{font-size:13px;color:var(--mute);margin-top:4px;letter-spacing:.02em}
-.langs{display:flex;flex-wrap:wrap;gap:6px}
-.langs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(211,163,131,.45);background:transparent;cursor:pointer;font-size:15px;transition:background .2s,color .2s}
+button:focus-visible,input:focus-visible{outline:2px solid #f3e6d3;outline-offset:2px}
+[hidden]{display:none!important}
+
+.app{height:100vh;height:100svh;min-height:300px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  background:radial-gradient(ellipse 75% 65% at 50% 45%,#6a5246 0%,var(--bg) 58%,var(--bg2) 100%)}
+.top{display:flex;align-items:center;gap:12px 20px;padding:calc(10px + var(--st)) calc(max(3vw,14px) + var(--sr)) 10px calc(max(3vw,14px) + var(--sl));border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1.1;flex:none}
+.brand b{font:400 24px/1 Marcellus,serif;letter-spacing:.14em;background:linear-gradient(100deg,#b07b5d,#f0c9ad 45%,#a8735a);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.brand small{font-size:12px;color:var(--mute);margin-top:4px;white-space:nowrap}
+.tag{flex:1;text-align:center;font:400 clamp(17px,1.6vw,22px)/1.2 Marcellus,'Noto Sans KR',serif;color:#efe2cf;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.langs{display:flex;gap:6px;flex:none;margin-inline-start:auto}
+.langs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;white-space:nowrap}
 .langs button:hover{background:rgba(211,163,131,.14)}
 .langs button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#2d211c;font-weight:500}
-button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
-.stage{position:relative;padding:clamp(16px,3vw,36px) max(3vw,12px) 12px;background:radial-gradient(ellipse 70% 60% at 50% 42%,#6a5246 0%,var(--bg) 60%,var(--bg2) 100%)}
-.head{text-align:center;margin:0 auto 14px;max-width:900px}
-.head h1{font:400 clamp(24px,3.4vw,40px)/1.1 Marcellus,'Noto Sans KR',serif;margin:0;letter-spacing:.04em;text-wrap:balance;color:var(--cream)}
-.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.bookwrap{position:relative;margin:0 auto;width:100%;max-width:min(1500px,calc((100svh - 300px) * 1.933))}
-.bookwrap.single{max-width:min(760px,calc((100svh - 300px) * .966))}
-.book{margin:0 auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
-.page{background:#5a463c}
-.page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.langs .s{display:none}
+
+.stage{display:grid;place-items:center;padding:clamp(8px,2vh,24px) calc(max(2vw,8px) + var(--sr)) clamp(6px,1.2vh,14px) calc(max(2vw,8px) + var(--sl));overflow:hidden;position:relative}
+.box{width:100%;height:100%;display:grid;place-items:center;position:relative}
+.bookwrap{position:relative;margin:auto}
+.book{margin:0 auto;filter:drop-shadow(0 22px 28px rgba(0,0,0,.45))}
+.page{background:#5a463c;cursor:zoom-in}
+.page img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
 .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;pointer-events:none}
-.wait[hidden]{display:none}
-.bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px auto 4px;max-width:760px}
-.ib{width:44px;height:44px;border-radius:50%;border:1px solid rgba(211,163,131,.5);background:rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer}
-.ib:hover{background:rgba(211,163,131,.2)}
-.ib:disabled{opacity:.35;cursor:default}
+
+.dock{padding:4px calc(max(3vw,10px) + var(--sr)) calc(8px + var(--sb)) calc(max(3vw,10px) + var(--sl))}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;max-width:900px;margin:0 auto}
+.ib{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.ib:hover{background:rgba(211,163,131,.22)}
+.ib:disabled{opacity:.3;cursor:default}
 .ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.range{flex:1 1 220px;display:flex;align-items:center;gap:12px}
-input[type=range]{flex:1;accent-color:var(--cu);height:44px;cursor:pointer}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;color:var(--cream);min-width:7.5em;text-align:center}
-.hint{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 0;padding-bottom:18px}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px);background:var(--bg2)}
-.band h2{font:400 clamp(22px,2.6vw,30px)/1.1 Marcellus,'Noto Sans KR',serif;margin:0 0 20px;color:var(--cream);text-align:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));max-width:800px;margin:0 auto;gap:22px}
+.ib.pri{background:var(--cu);border-color:var(--cu);color:#2d211c}
+.ib.pri:hover{background:#e2b597}
+.range{flex:1 1 auto;display:flex;align-items:center;gap:12px;padding:0 6px}
+input[type=range]{flex:1;accent-color:var(--cu);height:44px;cursor:pointer;margin:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:#f6ecdd;min-width:6.5em;text-align:center}
+.sep{width:1px;height:26px;background:var(--line);flex:none}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:4px 0 0}
+
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band h2{font:400 clamp(22px,2.6vw,30px)/1.1 Marcellus,'Noto Sans KR',serif;margin:0 0 20px;color:#efe2cf;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px;max-width:780px;margin:0 auto}
 .card{display:block;text-align:start;background:none;border:0;padding:0;cursor:pointer}
 .card img{display:block;width:100%;aspect-ratio:1100/1138;object-fit:cover;border-radius:3px;box-shadow:0 14px 26px rgba(0,0,0,.4);transition:transform .25s}
 .card:hover img{transform:translateY(-4px)}
 .card span{display:block;margin-top:10px;font-size:15px}
 .card small{color:var(--mute);font-size:13px}
 .card[aria-current=true] img{outline:2px solid var(--cu);outline-offset:4px}
-footer{padding:22px max(5vw,16px);text-align:center;font-size:13px;color:var(--mute);background:#30241f}
-.stage:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#2b201b}
-.stage:fullscreen .head{display:none}
-.stage:fullscreen .bookwrap{max-width:min(100vw - 24px,calc((100vh - 120px) * 1.933))}
-.stage:fullscreen .bookwrap.single{max-width:calc((100vh - 120px) * .966)}
-@media(max-width:600px){.brand b{font-size:21px}.top{justify-content:center;text-align:center}.brand{align-items:center}.num{min-width:6em}}
-@media(prefers-reduced-motion:reduce){.card img,.langs button{transition:none}}
+footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-size:13px;color:var(--mute);background:var(--bg3)}
+
+/* zoom viewer */
+.zoom{position:fixed;inset:0;z-index:50;background:#1d1613;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink)}
+.zt{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--st)) calc(12px + var(--sr)) 8px calc(12px + var(--sl));background:rgba(0,0,0,.35)}
+.zt .num{min-width:5em;text-align:start;flex:1}
+.pct{font-variant-numeric:tabular-nums;font-size:13px;min-width:3.6em;text-align:center;color:var(--mute)}
+.za{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.za.drag{cursor:grabbing}
+.za img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#5a463c;-webkit-user-drag:none;pointer-events:none}
+.za .ib{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(29,22,19,.7)}
+.za .zl{left:calc(10px + var(--sl))}.za .zr{right:calc(10px + var(--sr))}
+.zh{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px calc(10px + var(--sb))}
+.za.anim img{transition:transform .25s ease}
+
+/* all pages panel */
+.gp{position:fixed;inset:0;z-index:40;background:rgba(29,22,19,.97);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.gp header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + var(--st)) calc(16px + var(--sr)) 10px calc(16px + var(--sl));border-bottom:1px solid var(--line)}
+.gp h3{margin:0;font:400 20px/1.2 Marcellus,'Noto Sans KR',serif}
+.gg{overflow-y:auto;padding:16px calc(16px + var(--sr)) calc(24px + var(--sb)) calc(16px + var(--sl));display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;align-content:start;max-width:1200px;width:100%;margin:0 auto}
+.th{background:none;border:0;padding:0;cursor:pointer;text-align:center;font-size:12px;color:var(--mute)}
+.th img{display:block;width:100%;aspect-ratio:1100/1138;object-fit:cover;background:#5a463c;border-radius:2px;margin-bottom:6px;outline:2px solid transparent;outline-offset:2px}
+.th:hover img{outline-color:rgba(211,163,131,.5)}
+.th[aria-current=true] img{outline-color:var(--cu)}
+.th[aria-current=true]{color:var(--ink)}
+
+@media (max-width:900px){.tag{display:none}}
+@media (max-width:640px){
+  .brand b{font-size:19px}.brand small{font-size:11px}
+  .langs .l{display:none}.langs .s{display:inline}.langs button{padding:0 12px;min-height:38px}
+  .range input{display:none}.range{flex:1 1 auto;justify-content:center;padding:0}
+  .sep{display:none}.bar{gap:6px}.ib{width:42px;height:42px}
+  .hint{font-size:12px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .top{padding-top:6px;padding-bottom:6px}.brand small{display:none}.hint{display:none}.dock{padding-bottom:calc(4px + var(--sb))}
+}
+@media (prefers-reduced-motion:reduce){.card img,.ib,.za.anim img{transition:none}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand"><b>NORTON PARK</b><small>A Gamuda Land Community</small></div>
-  <nav class="langs" id="langs" aria-label="Language"></nav>
-</header>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><b>NORTON PARK</b><small>A Gamuda Land Community</small></div>
+    <div class="tag" id="tag"></div>
+    <nav class="langs" id="langs" aria-label="Language"></nav>
+  </header>
 
-<section class="stage" id="stage">
-  <div class="head"><h1 id="tag">Norton Park</h1><p id="read">E-Brochure</p></div>
-  <div class="bookwrap" id="wrap"><div class="wait" id="wait">Loading…</div></div>
-  <div class="bar">
-    <button class="ib" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="range"><input type="range" id="rng" min="1" max="86" value="1" aria-label="Page"><span class="num" id="num">1 / 86</span></div>
-    <button class="ib" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="ib" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <main class="stage" id="stage">
+    <div class="box" id="box"><div class="bookwrap" id="wrap"><div class="wait" id="wait">Loading…</div></div></div>
+  </main>
+
+  <div class="dock">
+    <div class="bar">
+      <button class="ib" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="range"><input type="range" id="rng" min="1" max="86" value="1" aria-label="Page"><span class="num" id="num">1 / 86</span></div>
+      <button class="ib" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="sep"></span>
+      <button class="ib" id="allb" aria-label="All pages"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+      <button class="ib pri" id="zoomb" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
+      <button class="ib" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <p class="hint" id="hint"></p>
   </div>
-  <p class="hint" id="hint"></p>
-</section>
+</div>
 
 <section class="band">
   <h2 id="other">Brochure</h2>
   <div class="cards" id="cards"></div>
 </section>
-
 <footer>Norton Park · A Gamuda Land Community</footer>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true">
+  <div class="zt">
+    <span class="num" id="znum"></span>
+    <button class="ib" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <span class="pct" id="zpct">100%</span>
+    <button class="ib" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+    <button class="ib" id="zfit" aria-label="Fit"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+    <button class="ib" id="zclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="za" id="za">
+    <img id="zimg" alt="">
+    <button class="ib zl" id="zprev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ib zr" id="znext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="zh" id="zhint"></div>
+</div>
+
+<div class="gp" id="gp" hidden role="dialog" aria-modal="true">
+  <header><h3 id="gpt">Pages</h3><button class="ib" id="gpc" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="gg" id="gg"></div>
+</div>
 
 <script src="langs.js"></script>
 <script src="page-flip.js"></script>
@@ -101,9 +171,28 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:13px;color:var(--m
   const L = window.BROCHURES || [];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const src = (code, i) => `brochures/${code}/${String(i + 1).padStart(3, '0')}.jpg`;
-  const wrap = $('wrap'), rng = $('rng');
-  let cur = null, pf = null, idx = 0;
+  const nn = i => String(i + 1).padStart(3, '0');
+  const src = (code, i, kind) => `brochures/${code}/${kind ? kind + '/' : ''}${nn(i)}.jpg`;
+  const RATIO = 1100 / 1138;
+  const wrap = $('wrap'), box = $('box'), rng = $('rng');
+  let cur = null, pf = null, idx = 0, mode = null, timer = 0;
+
+  /* ---------- layout: pick one page or a spread, whichever shows pages larger ---------- */
+  const fit = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    const sp = Math.min(W / 2, H * RATIO), si = Math.min(W, H * RATIO);
+    const m = sp >= 0.75 * si ? 'spread' : 'single';
+    return { m, w: Math.max(120, Math.floor((m === 'spread' ? sp * 2 : si))) };
+  };
+  const relayout = () => {
+    if (!cur) return;
+    const f = fit();
+    if (f.m !== mode) { clearTimeout(timer); timer = setTimeout(() => build(cur.code, idx), 120); return; }
+    wrap.style.width = f.w + 'px';
+    if (pf) { try { pf.update(); } catch (e) {} }
+  };
+  window.addEventListener('resize', relayout);
+  const boxRO = new ResizeObserver(relayout); boxRO.observe(box);
 
   const pick = () => {
     const h = location.hash.slice(1);
@@ -114,71 +203,226 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:13px;color:var(--m
     return (L.find(l => l.code === nav) || L[0]).code;
   };
 
-  const loadNear = i => {
-    if (!pf) return;
-    wrap.querySelectorAll('.page img').forEach((img, k) => {
-      if (!img.src && Math.abs(k - i) <= 5) img.src = img.dataset.src;
-    });
+  const loadNear = i => wrap.querySelectorAll('.page img').forEach((img, k) => {
+    if (!img.getAttribute('src') && Math.abs(k - i) <= 5) img.src = img.dataset.src;
+  });
+
+  const label = i => {
+    const n = cur.pages, u = cur.ui;
+    if (i === 0) return `${u.first} · 1 / ${n}`;
+    if (i === n - 1) return `${u.last} · ${n} / ${n}`;
+    if (mode === 'spread') { const a = i % 2 ? i + 1 : i; return `${a}–${a + 1} / ${n}`; }
+    return `${i + 1} / ${n}`;
+  };
+  const update = i => {
+    idx = i;
+    rng.max = cur.pages; rng.value = i + 1;
+    $('num').textContent = label(i);
+    $('prev').disabled = i === 0; $('next').disabled = i >= cur.pages - 1;
+    loadNear(i);
   };
 
-  const update = i => {
-    idx = i; const n = cur.pages, u = cur.ui;
-    rng.max = n; rng.value = i + 1;
-    const label = i === 0 ? u.first : i === n - 1 ? u.last : null;
-    const portrait = pf && pf.getOrientation() === 'portrait';
-    const pair = !portrait && i > 0 && i < n - 1 ? (i % 2 ? [i + 1, i + 2] : [i, i + 1]) : null;
-    $('num').textContent = label ? `${label} · ${i + 1} / ${n}` : pair ? `${pair[0]}–${pair[1]} / ${n}` : `${i + 1} / ${n}`;
-    $('prev').disabled = i === 0; $('next').disabled = i >= n - 1;
-    loadNear(i);
+  const texts = () => {
+    const u = cur.ui;
+    document.documentElement.lang = cur.code;
+    $('tag').textContent = u.tag; $('hint').textContent = u.hint; $('zhint').textContent = u.zhint;
+    $('other').textContent = u.other; $('wait').textContent = u.loading; $('gpt').textContent = u.all;
+    [['prev', u.prev], ['next', u.next], ['full', u.full], ['allb', u.all], ['zoomb', u.zoom], ['zin', u.zin], ['zout', u.zout],
+     ['zfit', u.reset], ['zclose', u.close], ['gpc', u.close], ['zprev', u.prev], ['znext', u.next]]
+      .forEach(([id, t]) => { $(id).setAttribute('aria-label', t); $(id).title = t; });
+    rng.setAttribute('aria-label', u.page); $('langs').setAttribute('aria-label', u.lang);
+    $('langs').innerHTML = L.map(l => `<button data-l="${esc(l.code)}" aria-pressed="${l.code === cur.code}" title="${esc(l.label)}"><span class="l">${esc(l.label)}</span><span class="s">${esc(l.short)}</span></button>`).join('');
+    $('cards').innerHTML = L.map(l => `<button class="card" data-l="${esc(l.code)}" aria-current="${l.code === cur.code}"><img loading="lazy" src="${esc(src(l.code, 0, 'th'))}" alt="${esc(l.label)}"><span>${esc(l.label)}</span><small>${esc(l.ui.open)} · ${esc(l.pages)} ${esc(l.ui.page.toLowerCase())}</small></button>`).join('');
   };
 
   const build = (code, start) => {
     cur = L.find(l => l.code === code);
-    const u = cur.ui;
-    document.documentElement.lang = code;
-    $('tag').textContent = u.tag; $('read').textContent = u.read; $('hint').textContent = u.hint;
-    $('other').textContent = u.other; $('wait').textContent = u.loading;
-    $('prev').setAttribute('aria-label', u.prev); $('next').setAttribute('aria-label', u.next);
-    $('full').setAttribute('aria-label', u.full); rng.setAttribute('aria-label', u.page);
-    $('langs').setAttribute('aria-label', u.lang);
-    $('langs').innerHTML = L.map(l => `<button data-l="${esc(l.code)}" aria-pressed="${l.code === code}">${esc(l.label)}</button>`).join('');
-    $('cards').innerHTML = L.map(l => `<button class="card" data-l="${esc(l.code)}" aria-current="${l.code === code}"><img loading="lazy" src="${esc(src(l.code, 0))}" alt="${esc(l.label)}"><span>${esc(l.label)}</span><small>${esc(l.ui.open)} · ${esc(l.pages)} ${esc(l.ui.page.toLowerCase())}</small></button>`).join('');
-
+    texts();
     if (pf) { try { pf.destroy(); } catch (e) {} pf = null; }
+    wrap.querySelectorAll('.book').forEach(b => b.remove());
+    $('wait').hidden = false;
+    const f = fit(); mode = f.m; wrap.style.width = f.w + 'px';
     const el = document.createElement('div'); el.className = 'book'; wrap.appendChild(el);
     el.innerHTML = Array.from({length: cur.pages}, (_, i) =>
-      `<div class="page"${i === 0 || i === cur.pages - 1 ? ' data-density="hard"' : ''}><img alt="${esc(cur.ui.page)} ${i + 1}" data-src="${esc(src(code, i))}"></div>`).join('');
-    const first = Math.min(start || 0, cur.pages - 1);
+      `<div class="page" data-i="${i}"${i === 0 || i === cur.pages - 1 ? ' data-density="hard"' : ''}><img alt="${esc(cur.ui.page)} ${i + 1}" data-src="${esc(src(code, i))}"></div>`).join('');
+    const first = Math.max(0, Math.min(start || 0, cur.pages - 1));
     el.querySelectorAll('.page img').forEach((img, k) => { if (Math.abs(k - first) <= 5) img.src = img.dataset.src; });
     pf = new St.PageFlip(el, {
-      width: 550, height: 569, size: 'stretch', minWidth: 300, maxWidth: 1100, minHeight: 145, maxHeight: 1138,
-      showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: .45, flippingTime: 800, startPage: first
+      width: 550, height: 569, size: 'stretch', minWidth: mode === 'single' ? 100000 : 60, maxWidth: 1400,
+      minHeight: 60, maxHeight: 1450, showCover: true, usePortrait: true, mobileScrollSupport: false,
+      maxShadowOpacity: .45, flippingTime: 750, startPage: first, swipeDistance: 25, disableFlipByClick: true
     });
     pf.loadFromHTML(el.querySelectorAll('.page'));
+    el.style.minWidth = '0'; el.style.minHeight = '0';
     pf.on('flip', e => update(e.data));
-    pf.on('changeOrientation', e => { wrap.classList.toggle('single', e.data === 'portrait'); update(idx); });
-    pf.on('init', e => { $('wait').hidden = true; wrap.classList.toggle('single', e.data.mode === 'portrait'); update(e.data.page); });
+    pf.on('init', e => { $('wait').hidden = true; update(e.data.page); });
     try { localStorage.setItem('np-lang', code); } catch (e) {}
     if (location.hash.slice(1) !== code) history.replaceState(null, '', '#' + code);
   };
 
-  const go = code => { if (!cur || code !== cur.code) build(code, idx); };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return;
-    go(b.dataset.l); if (b.classList.contains('card')) $('stage').scrollIntoView({behavior: 'smooth'}); });
+  const go = code => { if (!cur || code !== cur.code) { build(code, idx); if (!$('gp').hidden) openGrid(); } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-l]'); if (!b) return;
+    go(b.dataset.l);
+    if (b.classList.contains('card')) $('app').scrollIntoView({behavior: 'smooth'});
+  });
   $('prev').addEventListener('click', () => pf && pf.flipPrev());
   $('next').addEventListener('click', () => pf && pf.flipNext());
   rng.addEventListener('input', () => { $('num').textContent = `${rng.value} / ${cur.pages}`; });
-  rng.addEventListener('change', () => { const i = +rng.value - 1; loadNear(i); pf && pf.turnToPage(i); update(i); });
+  rng.addEventListener('change', () => turnTo(+rng.value - 1));
+  const turnTo = i => { loadNear(i); if (pf) pf.turnToPage(i); update(i); };
+
+  /* fullscreen: hidden where the browser has none (iPhone) */
+  const fsOK = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  if (!fsOK) $('full').hidden = true;
+  $('full').addEventListener('click', async () => {
+    const a = $('app');
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else await (a.requestFullscreen || a.webkitRequestFullscreen).call(a);
+    } catch (e) { $('full').hidden = true; }
+  });
+
+  /* double-click / double-tap on the book opens the zoom on that page */
+  let lastTap = 0, tapX = 0, tapY = 0, downX = 0, downY = 0;
+  const pageAt = (x, y) => {
+    const r = wrap.querySelector('.book').getBoundingClientRect();
+    if (mode === 'single' || idx === 0 || idx === cur.pages - 1) return idx;
+    const left = idx % 2 ? idx : idx - 1;
+    return x < r.left + r.width / 2 ? left : left + 1;
+  };
+  wrap.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; }, true);
+  wrap.addEventListener('pointerup', e => {
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) { lastTap = 0; return; }
+    const t = Date.now();
+    if (t - lastTap < 350 && Math.hypot(e.clientX - tapX, e.clientY - tapY) < 40) { lastTap = 0; openZoom(pageAt(e.clientX, e.clientY)); }
+    else { lastTap = t; tapX = e.clientX; tapY = e.clientY; }
+  }, true);
+  $('zoomb').addEventListener('click', () => openZoom(mode === 'spread' && idx > 0 && idx % 2 === 0 ? idx - 1 : idx));
+
+  /* ---------- zoom viewer ---------- */
+  const za = $('za'), zimg = $('zimg');
+  let zi = 0, s = 1, tx = 0, ty = 0, FW = 0, FH = 0, bx = 0, by = 0;
+  const MAX = 5;
+  const ptrs = new Map(); let pinch = null, pan = null, zTap = 0, zTapX = 0, zTapY = 0, swipe = 0;
+  const clamp = () => {
+    const CW = za.clientWidth, CH = za.clientHeight, w = FW * s, h = FH * s;
+    tx = w <= CW ? CW / 2 - bx - w / 2 : Math.min(-bx, Math.max(CW - bx - w, tx));
+    ty = h <= CH ? CH / 2 - by - h / 2 : Math.min(-by, Math.max(CH - by - h, ty));
+  };
+  const paint = () => { clamp(); zimg.style.transform = `translate(${bx + tx}px,${by + ty}px) scale(${s})`; $('zpct').textContent = Math.round(s * 100) + '%'; };
+  const zfit = () => {
+    const CW = za.clientWidth, CH = za.clientHeight, pad = CW < 600 ? 8 : 24;
+    FW = Math.min(CW - pad * 2, (CH - pad * 2) * RATIO); FH = FW / RATIO;
+    bx = (CW - FW) / 2; by = (CH - FH) / 2;
+    zimg.style.width = FW + 'px'; zimg.style.height = FH + 'px';
+  };
+  const zoomAt = (ns, px, py) => {
+    ns = Math.max(1, Math.min(MAX, ns));
+    const u = (px - bx - tx) / s, v = (py - by - ty) / s;
+    s = ns; tx = px - bx - u * s; ty = py - by - v * s; paint();
+  };
+  const center = () => [za.clientWidth / 2, za.clientHeight / 2];
+  const animate = fn => { za.classList.add('anim'); fn(); clearTimeout(animate.t); animate.t = setTimeout(() => za.classList.remove('anim'), 260); };
+  const showZ = i => {
+    zi = Math.max(0, Math.min(cur.pages - 1, i));
+    s = 1; tx = 0; ty = 0; zfit();
+    zimg.src = src(cur.code, zi);
+    const hd = new Image(), want = zi, code = cur.code;
+    hd.onload = () => { if (want === zi && code === cur.code && !$('zoom').hidden) zimg.src = hd.src; };
+    hd.src = src(cur.code, zi, 'hd');
+    zimg.alt = `${cur.ui.page} ${zi + 1}`;
+    $('znum').textContent = `${cur.ui.page} ${zi + 1} / ${cur.pages}`;
+    $('zprev').disabled = zi === 0; $('znext').disabled = zi === cur.pages - 1;
+    paint();
+    [zi - 1, zi + 1].forEach(k => { if (k >= 0 && k < cur.pages) new Image().src = src(cur.code, k, 'hd'); });
+  };
+  const openZoom = i => { $('zoom').hidden = false; document.body.style.overflow = 'hidden'; showZ(i); $('zclose').focus(); };
+  const closeZoom = () => {
+    $('zoom').hidden = true; document.body.style.overflow = '';
+    if (zi !== idx && !(mode === 'spread' && Math.abs(zi - idx) === 1 && Math.min(zi, idx) % 2 === 1)) turnTo(zi);
+    $('zoomb').focus();
+  };
+  $('zclose').addEventListener('click', closeZoom);
+  $('zin').addEventListener('click', () => animate(() => zoomAt(s * 1.6, ...center())));
+  $('zout').addEventListener('click', () => animate(() => zoomAt(s / 1.6, ...center())));
+  $('zfit').addEventListener('click', () => animate(() => { s = 1; paint(); }));
+  $('zprev').addEventListener('click', () => showZ(zi - 1));
+  $('znext').addEventListener('click', () => showZ(zi + 1));
+  za.addEventListener('wheel', e => {
+    e.preventDefault(); const r = za.getBoundingClientRect();
+    zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX - r.left, e.clientY - r.top);
+  }, {passive: false});
+  const rel = e => { const r = za.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  za.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    za.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, rel(e));
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; pan = null;
+    } else if (ptrs.size === 1) { const p = rel(e); pan = { x: p[0], y: p[1], tx, ty, x0: p[0], y0: p[1] }; za.classList.add('drag'); }
+  });
+  za.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, rel(e));
+    if (pinch && ptrs.size >= 2) {
+      const [a, b] = [...ptrs.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      tx += mx - pinch.mx; ty += my - pinch.my; pinch.mx = mx; pinch.my = my;
+      zoomAt(pinch.s * d / pinch.d, mx, my);
+    } else if (pan) {
+      const p = rel(e);
+      if (s > 1.001) { tx = pan.tx + p[0] - pan.x; ty = pan.ty + p[1] - pan.y; paint(); }
+      else swipe = p[0] - pan.x0;
+    }
+  });
+  const end = e => {
+    if (!ptrs.has(e.pointerId)) return;
+    const p = rel(e); ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch = null;
+    if (ptrs.size === 1) { const q = [...ptrs.values()][0]; pan = { x: q[0], y: q[1], tx, ty, x0: q[0], y0: q[1] }; return; }
+    za.classList.remove('drag');
+    if (!pan) return;
+    const moved = Math.hypot(p[0] - pan.x0, p[1] - pan.y0);
+    if (s <= 1.001 && Math.abs(swipe) > 60) showZ(zi + (swipe < 0 ? 1 : -1));
+    else if (moved < 10) {
+      const t = Date.now();
+      if (t - zTap < 350 && Math.hypot(p[0] - zTapX, p[1] - zTapY) < 40) { zTap = 0; animate(() => s > 1.2 ? (s = 1, paint()) : zoomAt(2.5, p[0], p[1])); }
+      else { zTap = t; zTapX = p[0]; zTapY = p[1]; }
+    }
+    pan = null; swipe = 0;
+  };
+  za.addEventListener('pointerup', end); za.addEventListener('pointercancel', end);
+  window.addEventListener('resize', () => { if (!$('zoom').hidden) { const r = s; zfit(); s = r; paint(); } });
+
+  /* ---------- all pages ---------- */
+  const openGrid = () => {
+    $('gg').innerHTML = Array.from({length: cur.pages}, (_, i) =>
+      `<button class="th" data-p="${i}" aria-current="${i === idx || (mode === 'spread' && idx > 0 && i === (idx % 2 ? idx + 1 : idx - 1) && i < cur.pages - 1)}"><img loading="lazy" src="${esc(src(cur.code, i, 'th'))}" alt=""><span>${i + 1}</span></button>`).join('');
+    $('gp').hidden = false; document.body.style.overflow = 'hidden';
+    const c = $('gg').querySelector('[aria-current=true]'); if (c) c.scrollIntoView({block: 'center'});
+    $('gpc').focus();
+  };
+  const closeGrid = () => { $('gp').hidden = true; document.body.style.overflow = ''; };
+  $('allb').addEventListener('click', openGrid);
+  $('gpc').addEventListener('click', closeGrid);
+  $('gg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; closeGrid(); turnTo(+b.dataset.p); });
+
   document.addEventListener('keydown', e => {
     if (e.target.matches('input')) return;
+    if (!$('zoom').hidden) {
+      if (e.key === 'Escape') closeZoom();
+      else if (e.key === 'ArrowRight') showZ(zi + 1);
+      else if (e.key === 'ArrowLeft') showZ(zi - 1);
+      else if (e.key === '+' || e.key === '=') animate(() => zoomAt(s * 1.6, ...center()));
+      else if (e.key === '-') animate(() => zoomAt(s / 1.6, ...center()));
+      else return;
+      e.preventDefault(); return;
+    }
+    if (!$('gp').hidden) { if (e.key === 'Escape') closeGrid(); return; }
     if (e.key === 'ArrowRight') { pf && pf.flipNext(); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { pf && pf.flipPrev(); e.preventDefault(); }
   });
-  $('full').addEventListener('click', async () => {
-    try { if (document.fullscreenElement) await document.exitFullscreen(); else await $('stage').requestFullscreen(); }
-    catch (e) { $('full').disabled = true; }
-  });
-  document.addEventListener('fullscreenchange', () => setTimeout(() => window.dispatchEvent(new Event('resize')), 120));
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (L.some(l => l.code === h)) go(h); });
 
   if (window.St && L.length) build(pick(), 0);
