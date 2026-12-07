@@ -79,11 +79,12 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
 .pct{font-variant-numeric:tabular-nums;font-size:13px;min-width:3.6em;text-align:center;color:var(--mute)}
 .za{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .za.drag{cursor:grabbing}
-.za img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#5a463c;-webkit-user-drag:none;pointer-events:none}
+.zs{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;box-shadow:0 10px 40px rgba(0,0,0,.6);display:flex;pointer-events:none}
+.zs img{display:block;height:100%;flex:1 1 0;width:0;background:#5a463c;-webkit-user-drag:none}
 .za .ib{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(29,22,19,.7)}
 .za .zl{left:calc(10px + var(--sl))}.za .zr{right:calc(10px + var(--sr))}
 .zh{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px calc(10px + var(--sb))}
-.za.anim img{transition:transform .25s ease}
+.za.anim .zs{transition:transform .25s ease}
 
 /* all pages panel */
 .gp{position:fixed;inset:0;z-index:40;background:rgba(29,22,19,.97);display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -107,7 +108,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
 @media (max-height:500px) and (orientation:landscape){
   .top{padding-top:6px;padding-bottom:6px}.brand small{display:none}.hint{display:none}.dock{padding-bottom:calc(4px + var(--sb))}
 }
-@media (prefers-reduced-motion:reduce){.card img,.ib,.za.anim img{transition:none}}
+@media (prefers-reduced-motion:reduce){.card img,.ib,.za.anim .zs{transition:none}}
 </style>
 </head>
 <body>
@@ -152,7 +153,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
     <button class="ib" id="zclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="za" id="za">
-    <img id="zimg" alt="">
+    <div id="zs" class="zs"></div>
     <button class="ib zl" id="zprev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="ib zr" id="znext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -177,15 +178,19 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
   const wrap = $('wrap'), box = $('box'), rng = $('rng');
   let cur = null, pf = null, idx = 0, mode = null, timer = 0;
 
-  /* ---------- layout: pick one page or a spread, whichever shows pages larger ---------- */
+  /* ---------- layout: always the whole two-page spread, as large as the screen allows ---------- */
   const fit = () => {
     const W = box.clientWidth, H = box.clientHeight;
-    const sp = Math.min(W / 2, H * RATIO), si = Math.min(W, H * RATIO);
-    const m = sp >= 0.75 * si ? 'spread' : 'single';
-    return { m, w: Math.max(120, Math.floor((m === 'spread' ? sp * 2 : si))) };
+    return { m: 'spread', w: Math.max(120, Math.floor(Math.min(W, 2 * H * RATIO))) };
   };
+  /* a "sheet" is what you see at once: the cover, a two-page spread, or the back cover */
+  const sheetOf = p => Math.floor((p + 1) / 2);
+  const sheetPages = k => (k === 0 ? [0] : [2 * k - 1, 2 * k]).filter(p => p < cur.pages);
+  const sheets = () => Math.floor(cur.pages / 2) + 1;
+  const setHint = () => { const u = cur.ui, narrow = innerHeight > innerWidth && innerWidth < 700; $('hint').textContent = (narrow && u.rotate ? u.rotate + ' ' : '') + u.hint; };
   const relayout = () => {
     if (!cur) return;
+    setHint();
     const f = fit();
     if (f.m !== mode) { clearTimeout(timer); timer = setTimeout(() => build(cur.code, idx), 120); return; }
     wrap.style.width = f.w + 'px';
@@ -225,7 +230,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
   const texts = () => {
     const u = cur.ui;
     document.documentElement.lang = cur.code;
-    $('tag').textContent = u.tag; $('hint').textContent = u.hint; $('zhint').textContent = u.zhint;
+    $('tag').textContent = u.tag; setHint(); $('zhint').textContent = u.zhint;
     $('other').textContent = u.other; $('wait').textContent = u.loading; $('gpt').textContent = u.all;
     [['prev', u.prev], ['next', u.next], ['full', u.full], ['allb', u.all], ['zoomb', u.zoom], ['zin', u.zin], ['zout', u.zout],
      ['zfit', u.reset], ['zclose', u.close], ['gpc', u.close], ['zprev', u.prev], ['znext', u.next]]
@@ -248,7 +253,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
     const first = Math.max(0, Math.min(start || 0, cur.pages - 1));
     el.querySelectorAll('.page img').forEach((img, k) => { if (Math.abs(k - first) <= 5) img.src = img.dataset.src; });
     pf = new St.PageFlip(el, {
-      width: 550, height: 569, size: 'stretch', minWidth: mode === 'single' ? 100000 : 60, maxWidth: 1400,
+      width: 550, height: 569, size: 'stretch', minWidth: 40, maxWidth: 1400,
       minHeight: 60, maxHeight: 1450, showCover: true, usePortrait: true, mobileScrollSupport: false,
       maxShadowOpacity: .45, flippingTime: 750, startPage: first, swipeDistance: 25, disableFlipByClick: true
     });
@@ -285,12 +290,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
 
   /* double-click / double-tap on the book opens the zoom on that page */
   let lastTap = 0, tapX = 0, tapY = 0, downX = 0, downY = 0;
-  const pageAt = (x, y) => {
-    const r = wrap.querySelector('.book').getBoundingClientRect();
-    if (mode === 'single' || idx === 0 || idx === cur.pages - 1) return idx;
-    const left = idx % 2 ? idx : idx - 1;
-    return x < r.left + r.width / 2 ? left : left + 1;
-  };
+  const pageAt = () => idx;
   wrap.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; }, true);
   wrap.addEventListener('pointerup', e => {
     if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) { lastTap = 0; return; }
@@ -298,24 +298,24 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
     if (t - lastTap < 350 && Math.hypot(e.clientX - tapX, e.clientY - tapY) < 40) { lastTap = 0; openZoom(pageAt(e.clientX, e.clientY)); }
     else { lastTap = t; tapX = e.clientX; tapY = e.clientY; }
   }, true);
-  $('zoomb').addEventListener('click', () => openZoom(mode === 'spread' && idx > 0 && idx % 2 === 0 ? idx - 1 : idx));
+  $('zoomb').addEventListener('click', () => openZoom(idx));
 
   /* ---------- zoom viewer ---------- */
-  const za = $('za'), zimg = $('zimg');
-  let zi = 0, s = 1, tx = 0, ty = 0, FW = 0, FH = 0, bx = 0, by = 0;
-  const MAX = 5;
+  const za = $('za'), zs = $('zs');
+  let zi = 0, s = 1, tx = 0, ty = 0, FW = 0, FH = 0, bx = 0, by = 0, ZR = RATIO;
+  const MAX = 6;
   const ptrs = new Map(); let pinch = null, pan = null, zTap = 0, zTapX = 0, zTapY = 0, swipe = 0;
   const clamp = () => {
     const CW = za.clientWidth, CH = za.clientHeight, w = FW * s, h = FH * s;
     tx = w <= CW ? CW / 2 - bx - w / 2 : Math.min(-bx, Math.max(CW - bx - w, tx));
     ty = h <= CH ? CH / 2 - by - h / 2 : Math.min(-by, Math.max(CH - by - h, ty));
   };
-  const paint = () => { clamp(); zimg.style.transform = `translate(${bx + tx}px,${by + ty}px) scale(${s})`; $('zpct').textContent = Math.round(s * 100) + '%'; };
+  const paint = () => { clamp(); zs.style.transform = `translate(${bx + tx}px,${by + ty}px) scale(${s})`; $('zpct').textContent = Math.round(s * 100) + '%'; };
   const zfit = () => {
     const CW = za.clientWidth, CH = za.clientHeight, pad = CW < 600 ? 8 : 24;
-    FW = Math.min(CW - pad * 2, (CH - pad * 2) * RATIO); FH = FW / RATIO;
+    FW = Math.min(CW - pad * 2, (CH - pad * 2) * ZR); FH = FW / ZR;
     bx = (CW - FW) / 2; by = (CH - FH) / 2;
-    zimg.style.width = FW + 'px'; zimg.style.height = FH + 'px';
+    zs.style.width = FW + 'px'; zs.style.height = FH + 'px';
   };
   const zoomAt = (ns, px, py) => {
     ns = Math.max(1, Math.min(MAX, ns));
@@ -324,23 +324,27 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
   };
   const center = () => [za.clientWidth / 2, za.clientHeight / 2];
   const animate = fn => { za.classList.add('anim'); fn(); clearTimeout(animate.t); animate.t = setTimeout(() => za.classList.remove('anim'), 260); };
-  const showZ = i => {
-    zi = Math.max(0, Math.min(cur.pages - 1, i));
+  /* zi is a sheet index: the zoom always shows the whole spread, never half of it */
+  const showZ = k => {
+    zi = Math.max(0, Math.min(sheets() - 1, k));
+    const ps = sheetPages(zi), code = cur.code, want = zi;
+    ZR = RATIO * ps.length;
     s = 1; tx = 0; ty = 0; zfit();
-    zimg.src = src(cur.code, zi);
-    const hd = new Image(), want = zi, code = cur.code;
-    hd.onload = () => { if (want === zi && code === cur.code && !$('zoom').hidden) zimg.src = hd.src; };
-    hd.src = src(cur.code, zi, 'hd');
-    zimg.alt = `${cur.ui.page} ${zi + 1}`;
-    $('znum').textContent = `${cur.ui.page} ${zi + 1} / ${cur.pages}`;
-    $('zprev').disabled = zi === 0; $('znext').disabled = zi === cur.pages - 1;
+    zs.innerHTML = ps.map(p => `<img alt="${esc(cur.ui.page)} ${p + 1}" src="${esc(src(code, p))}">`).join('');
+    zs.querySelectorAll('img').forEach((img, j) => {
+      const hd = new Image();
+      hd.onload = () => { if (want === zi && code === cur.code && !$('zoom').hidden) img.src = hd.src; };
+      hd.src = src(code, ps[j], 'hd');
+    });
+    $('znum').textContent = `${cur.ui.page} ${ps.map(p => p + 1).join('–')} / ${cur.pages}`;
+    $('zprev').disabled = zi === 0; $('znext').disabled = zi === sheets() - 1;
     paint();
-    [zi - 1, zi + 1].forEach(k => { if (k >= 0 && k < cur.pages) new Image().src = src(cur.code, k, 'hd'); });
+    [zi - 1, zi + 1].forEach(j => { if (j >= 0 && j < sheets()) sheetPages(j).forEach(p => { new Image().src = src(code, p, 'hd'); }); });
   };
-  const openZoom = i => { $('zoom').hidden = false; document.body.style.overflow = 'hidden'; showZ(i); $('zclose').focus(); };
+  const openZoom = p => { $('zoom').hidden = false; document.body.style.overflow = 'hidden'; showZ(sheetOf(p)); $('zclose').focus(); };
   const closeZoom = () => {
     $('zoom').hidden = true; document.body.style.overflow = '';
-    if (zi !== idx && !(mode === 'spread' && Math.abs(zi - idx) === 1 && Math.min(zi, idx) % 2 === 1)) turnTo(zi);
+    if (zi !== sheetOf(idx)) turnTo(sheetPages(zi)[0]);
     $('zoomb').focus();
   };
   $('zclose').addEventListener('click', closeZoom);
