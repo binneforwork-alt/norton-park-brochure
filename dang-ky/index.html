@@ -107,6 +107,20 @@
   .addr{font-size:15px;color:#E8E0D5;margin:0 0 22px}
   .addr b{display:block;font:500 22px var(--serif);color:#fff;margin-bottom:4px}
 
+
+  /* Partner */
+  .partner{background:var(--cream)}
+  .partner-card{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px)}
+  .partner-card img{width:clamp(200px,24vw,300px);height:auto}
+  .partner-card .info{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
+  .partner-card h3{font:500 28px/1.1 var(--serif);color:var(--brown);margin:4px 0 8px}
+  .partner-card p{margin:0;color:var(--ink);font-size:14px}
+  .hotline{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;background:var(--brown);color:#fff;border-radius:16px;padding:14px 22px}
+  .hotline small{font:500 11px var(--sans);letter-spacing:2px;text-transform:uppercase;color:#E0C7AC}
+  .hotline b{font:500 22px var(--sans);letter-spacing:.5px}
+  .hotline:hover{background:var(--copper)}
+  @media (max-width:900px){.partner-card{grid-template-columns:1fr;text-align:center}.partner-card img{margin:0 auto}.partner-card .info{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+
   footer{background:var(--brown);color:#BFB3A6;text-align:center;font-size:12px;padding:26px 20px}
   footer img{height:54px;margin:0 auto 10px;opacity:.95}
 
@@ -256,6 +270,7 @@
           <h3 data-i18n="doneTitle">Cảm ơn bạn!</h3>
           <p data-i18n="doneText">Chúng tôi đã nhận đăng ký và sẽ liên hệ xác nhận lịch tham quan trong thời gian sớm nhất.</p>
           <p id="doneSlot" style="font-weight:500;color:var(--copper)"></p>
+          <p style="font-size:13px;color:var(--muted)"><span data-i18n="doneHelp">Cần hỗ trợ ngay? Gọi hotline</span> <a href="tel:+84877407788" style="color:var(--copper);font-weight:500">(+84) 877 407 788</a></p>
         </div>
       </div>
     </div>
@@ -273,11 +288,25 @@
         src="https://maps.google.com/maps?q=WPJ7%2BF5%20Thu%E1%BA%ADn%20Giao%2C%20B%C3%ACnh%20D%C6%B0%C6%A1ng%2C%20Vi%E1%BB%87t%20Nam&z=16&hl=vi&output=embed"></iframe>
     </div>
   </section>
+  <section class="partner" id="doi-tac">
+    <div class="wrap">
+      <div class="partner-card">
+        <img src="img/viet-huong.png" alt="Việt Hương">
+        <div class="info">
+          <div class="eyebrow dark" data-i18n="partnerEyebrow">Đối tác của Norton Park</div>
+          <h3 data-i18n="partnerName">KCN Việt Hương</h3>
+          <p data-i18n="partnerAddr">Lô D1, KCN Việt Hương, Phường Thuận Giao, Thành phố Hồ Chí Minh, Việt Nam</p>
+        </div>
+        <a class="hotline" href="tel:+84877407788"><small>Hotline</small><b>(+84) 877 407 788</b></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <img src="img/logo.jpg" alt="Norton Park">
   <div data-i18n="footer">Hình ảnh chỉ mang tính chất minh họa.</div>
+  <div style="margin-top:6px">KCN Việt Hương · Hotline <a href="tel:+84877407788" style="color:#E0C7AC;text-decoration:none">(+84) 877 407 788</a></div>
 </footer>
 
 <script>
@@ -304,7 +333,7 @@ const T = {
     eRequired:"Vui lòng điền thông tin này", eChoose:"Vui lòng chọn một mục", eSlot:"Vui lòng chọn khung giờ hoặc nhập ngày giờ bạn muốn",
     doneTitle:"Cảm ơn bạn!", doneText:"Chúng tôi đã nhận đăng ký và sẽ liên hệ xác nhận lịch tham quan trong thời gian sớm nhất.",
     mapEyebrow:"Vị trí", mapTitle:"Đường đến Norton Park", mapAddr:"WPJ7+F5 Thuận Giao, Bình Dương, Việt Nam", mapBtn:"Chỉ đường Google Maps",
-    footer:"Hình ảnh chỉ mang tính chất minh họa.", dow:"Thứ Bảy", month:m=>"Tháng "+m, slotLabel:"Lịch tham quan"
+    footer:"Hình ảnh chỉ mang tính chất minh họa.", partnerEyebrow:"Đối tác của Norton Park", partnerName:"KCN Việt Hương", partnerAddr:"Lô D1, KCN Việt Hương, Phường Thuận Giao, Thành phố Hồ Chí Minh, Việt Nam", doneHelp:"Cần hỗ trợ ngay? Gọi hotline", dow:"Thứ Bảy", month:m=>"Tháng "+m, slotLabel:"Lịch tham quan"
   },
   zh:{
     ctaShort:"预约", heroEyebrow:"Norton Park · 平阳省顺交坊", heroTitle:"预约参观 Norton Park 样板房",
@@ -322,7 +351,7 @@ const T = {
     eRequired:"请填写此项", eChoose:"请选择一项", eSlot:"请选择时段或填写您希望的日期和时间",
     doneTitle:"感谢您的预约！", doneText:"我们已收到您的信息，将尽快与您联系确认参观时间。",
     mapEyebrow:"位置", mapTitle:"前往 Norton Park", mapAddr:"WPJ7+F5 Thuận Giao, Bình Dương, 越南", mapBtn:"Google 地图导航",
-    footer:"图片仅供参考。", dow:"星期六", month:m=>m+"月", slotLabel:"参观时间"
+    footer:"图片仅供参考。", partnerEyebrow:"Norton Park 合作伙伴", partnerName:"越香工业园 (KCN Việt Hương)", partnerAddr:"越南胡志明市顺交坊越香工业园 D1 地块（Lô D1, KCN Việt Hương, Phường Thuận Giao）", doneHelp:"需要即时协助？请拨打热线", dow:"星期六", month:m=>m+"月", slotLabel:"参观时间"
   }
 };
 let lang = (location.hash==="#zh"||/^zh/i.test(navigator.language||"")) ? "zh" : "vi";
