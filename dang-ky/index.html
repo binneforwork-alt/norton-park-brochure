@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký tham quan căn hộ mẫu | Norton Park</title>
+<meta name="description" content="Đăng ký tham quan căn hộ mẫu Norton Park, Thuận Giao, Bình Dương. Chọn khung giờ 10:00 – 11:00 thứ Bảy hoặc lịch riêng của bạn.">
+<meta property="og:title" content="Đăng ký tham quan căn hộ mẫu Norton Park">
+<meta property="og:description" content="Khung giờ tham quan cố định 10:00 – 11:00 mỗi thứ Bảy, hoặc tự chọn lịch theo ý bạn.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown:#5B4A42; --brown-deep:#3E332D; --copper:#785637; --copper-soft:#A78061;
+    --beige:#F4F0E7; --cream:#FFFDF8; --olive:#5D614F; --ink:#51483E; --muted:#8A8278; --line:#E2DACB;
+    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Be Vietnam Pro", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* Header */
+  .bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(16px,4vw,48px);background:var(--brown)}
+  .bar img{height:44px;width:auto}
+  .bar .right{display:flex;gap:10px;align-items:center}
+  .lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:#F3F0E8;font:500 12px var(--sans);padding:6px 12px;cursor:pointer;letter-spacing:.5px}
+  .lang button.on{background:var(--copper-soft)}
+  .btn{display:inline-block;border:0;border-radius:999px;background:var(--copper);color:#fff;font:500 13px var(--sans);letter-spacing:1.4px;text-transform:uppercase;padding:12px 26px;text-decoration:none;cursor:pointer;transition:background .2s}
+  .btn:hover{background:var(--copper-soft)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.7)}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .bar .btn{padding:9px 18px;font-size:11px}
+
+  /* Hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;
+    background:linear-gradient(180deg,rgba(25,22,18,.15) 0%,rgba(25,22,18,.25) 45%,rgba(25,22,18,.78) 100%),url(img/hero.jpg) center 35%/cover no-repeat}
+  .hero-in{width:100%;max-width:1200px;margin:0 auto;padding:120px clamp(20px,4vw,48px) 64px}
+  .eyebrow{font:500 12px var(--sans);letter-spacing:3px;text-transform:uppercase;color:#E9D9C6}
+  .hero h1{font:400 clamp(40px,6vw,76px)/1.05 var(--serif);margin:10px 0 16px;max-width:780px}
+  .hero p{max-width:560px;font-size:16px;color:#F1EBE2;margin:0 0 28px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+  section{padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px)}
+  .wrap{max-width:1200px;margin:0 auto}
+  .h2{font:400 clamp(32px,4vw,48px)/1.1 var(--serif);color:var(--brown);margin:8px 0 14px}
+  .eyebrow.dark{color:var(--copper)}
+  .lead{color:var(--muted);max-width:640px;margin:0}
+
+  /* Schedule strip */
+  .sched{background:var(--beige)}
+  .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:32px}
+  .date{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px 16px;text-align:center}
+  .date .dow{font:500 11px var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--copper)}
+  .date .d{font:500 40px/1 var(--serif);color:var(--brown);margin:6px 0 2px}
+  .date .m{font-size:13px;color:var(--muted)}
+  .date .t{margin-top:10px;font-size:13px;font-weight:500;color:var(--olive)}
+  .note{margin-top:22px;font-size:14px;color:var(--ink)}
+  .note b{color:var(--copper);font-weight:500}
+
+  /* Form */
+  .reg{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:start}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gallery img{border-radius:14px;width:100%;height:100%;object-fit:cover}
+  .gallery .big{grid-column:1/-1;aspect-ratio:16/10}
+  .gallery .sm{aspect-ratio:1/1}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 18px 50px -30px rgba(62,51,45,.45)}
+  .field{margin-bottom:16px}
+  label.lb{display:block;font-size:13px;font-weight:500;color:var(--brown);margin-bottom:6px}
+  label.lb .req{color:var(--copper)}
+  input[type=text],input[type=tel],input[type=date],input[type=time],select,textarea{
+    width:100%;font:400 15px var(--sans);color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:border .15s, box-shadow .15s;appearance:none;-webkit-appearance:none}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238A8278'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  textarea{min-height:80px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--copper-soft);box-shadow:0 0 0 3px rgba(167,128,97,.18)}
+  .err input,.err select{border-color:#B4533C}
+  .errmsg{display:none;color:#B4533C;font-size:12px;margin-top:4px}
+  .err .errmsg{display:block}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+  .slot input{position:absolute;opacity:0;pointer-events:none}
+  .slot span{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--cream);cursor:pointer;font-size:13px;line-height:1.35;transition:all .15s}
+  .slot span b{display:block;font-weight:500;color:var(--brown);font-size:14px}
+  .slot input:checked + span{border-color:var(--copper);background:#F6EEE5;box-shadow:inset 0 0 0 1px var(--copper)}
+  .slot input:focus-visible + span{box-shadow:0 0 0 3px rgba(167,128,97,.3)}
+  .slot.own span{text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .own-box{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .own-box.show{display:grid}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .submit{width:100%;padding:15px;font-size:14px;margin-top:6px}
+  .submit[disabled]{opacity:.6;cursor:wait}
+  .fine{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center}
+  .hp{position:absolute;left:-9999px}
+  .done{display:none;text-align:center;padding:30px 10px}
+  .done .ic{width:64px;height:64px;border-radius:50%;background:#F6EEE5;color:var(--copper);display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
+  .done h3{font:500 32px var(--serif);color:var(--brown);margin:0 0 8px}
+
+  /* Map */
+  .map{background:var(--olive);color:#F3F0E8}
+  .map .h2{color:#F3F0E8}
+  .map .eyebrow{color:#E0C7AC}
+  .map-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,48px);align-items:center}
+  .map iframe{width:100%;height:420px;border:0;border-radius:18px;filter:sepia(.15) saturate(.9)}
+  .addr{font-size:15px;color:#E8E0D5;margin:0 0 22px}
+  .addr b{display:block;font:500 22px var(--serif);color:#fff;margin-bottom:4px}
+
+  footer{background:var(--brown);color:#BFB3A6;text-align:center;font-size:12px;padding:26px 20px}
+  footer img{height:54px;margin:0 auto 10px;opacity:.95}
+
+  @media (max-width:900px){
+    .reg,.map-grid{grid-template-columns:1fr}
+    .gallery{order:2}
+    .map iframe{height:320px}
+  }
+  @media (max-width:520px){
+    .two{grid-template-columns:1fr}
+    .bar img{height:36px}
+    .bar .btn{display:none}
+    .hero{min-height:78vh;background-position:18% 30%}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a href="#top" aria-label="Norton Park"><img src="img/logo.jpg" alt="Norton Park – A Gamuda Land Community"></a>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Ngôn ngữ">
+      <button type="button" data-lang="vi" class="on">VI</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+    <a class="btn" href="#dang-ky" data-i18n="ctaShort">Đăng ký</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="hero-in">
+      <div class="eyebrow" data-i18n="heroEyebrow">Norton Park · Thuận Giao, Bình Dương</div>
+      <h1 data-i18n="heroTitle">Trải nghiệm căn hộ mẫu Norton Park</h1>
+      <p data-i18n="heroText">Tận mắt cảm nhận không gian sống chuẩn chuyên gia. Đăng ký khung giờ tham quan cố định vào sáng thứ Bảy, hoặc chọn lịch riêng phù hợp với bạn.</p>
+      <div class="cta">
+        <a class="btn" href="#dang-ky" data-i18n="ctaMain">Đăng ký tham quan</a>
+        <a class="btn ghost" href="#vi-tri" data-i18n="ctaMap">Xem vị trí</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sched">
+    <div class="wrap">
+      <div class="eyebrow dark" data-i18n="schedEyebrow">Lịch tham quan</div>
+      <h2 class="h2" data-i18n="schedTitle">Sáng thứ Bảy, 10:00 – 11:00</h2>
+      <p class="lead" data-i18n="schedText">Đội ngũ tư vấn đón tiếp và hướng dẫn tham quan căn hộ mẫu theo các khung giờ dưới đây.</p>
+      <div class="dates" id="dates"></div>
+      <p class="note" data-i18n-html="schedNote">Không phù hợp với lịch của bạn? <b>Bạn vẫn có thể tự chọn ngày và giờ</b> trong form đăng ký, chúng tôi sẽ liên hệ xác nhận.</p>
+    </div>
+  </section>
+
+  <section id="dang-ky">
+    <div class="wrap reg">
+      <div class="gallery">
+        <img class="big" src="img/living.jpg" alt="" loading="lazy">
+        <img class="sm" src="img/bedroom.jpg" alt="" loading="lazy">
+        <img class="sm" src="img/duplex.jpg" alt="" loading="lazy">
+      </div>
+
+      <div class="card">
+        <div id="formWrap">
+          <div class="eyebrow dark" data-i18n="formEyebrow">Đăng ký</div>
+          <h2 class="h2" style="margin-bottom:22px" data-i18n="formTitle">Đặt lịch xem căn hộ mẫu</h2>
+
+          <form id="f" novalidate>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field" data-f="name">
+              <label class="lb" for="name"><span data-i18n="lName">Họ và tên</span> <span class="req">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" data-i18n-ph="phName" placeholder="Nguyễn Văn A">
+              <div class="errmsg" data-i18n="eRequired">Vui lòng điền thông tin này</div>
+            </div>
+
+            <div class="field" data-f="contact">
+              <label class="lb" for="contact"><span data-i18n="lContact">Số điện thoại / WeChat</span> <span class="req">*</span></label>
+              <input type="text" id="contact" name="contact" inputmode="text" autocomplete="tel" data-i18n-ph="phContact" placeholder="09xx xxx xxx hoặc WeChat ID">
+              <div class="errmsg" data-i18n="eRequired">Vui lòng điền thông tin này</div>
+            </div>
+
+            <div class="two">
+              <div class="field" data-f="unit">
+                <label class="lb" for="unit"><span data-i18n="lUnit">Căn hộ quan tâm</span> <span class="req">*</span></label>
+                <select id="unit" name="unit">
+                  <option value="" data-i18n="optChoose">— Chọn loại căn —</option>
+                  <optgroup data-i18n-label="g1" label="Bộ sưu tập chuẩn sống toàn cầu">
+                    <option value="Studio">Studio</option>
+                    <option value="1 phòng ngủ+" data-i18n="u1">1 phòng ngủ+</option>
+                    <option value="2 phòng ngủ" data-i18n="u2">2 phòng ngủ</option>
+                    <option value="2 phòng ngủ+" data-i18n="u2p">2 phòng ngủ+</option>
+                    <option value="3 phòng ngủ" data-i18n="u3">3 phòng ngủ</option>
+                  </optgroup>
+                  <optgroup data-i18n-label="g2" label="Bộ sưu tập chuẩn sống đặc tuyển">
+                    <option value="Căn hộ sân vườn" data-i18n="uGarden">Căn hộ sân vườn</option>
+                    <option value="Duplex">Duplex</option>
+                    <option value="Duplex sân vườn" data-i18n="uDuplexGarden">Duplex sân vườn</option>
+                    <option value="Podium Shop">Podium Shop</option>
+                    <option value="Standalone Shop">Standalone Shop</option>
+                  </optgroup>
+                </select>
+                <div class="errmsg" data-i18n="eChoose">Vui lòng chọn một mục</div>
+              </div>
+
+              <div class="field" data-f="referrer">
+                <label class="lb" for="referrer"><span data-i18n="lRef">Người giới thiệu</span> <span class="req">*</span></label>
+                <select id="referrer" name="referrer">
+                  <option value="" data-i18n="optChoose">— Chọn —</option>
+                  <option>Ms Jenny Ta - 谢洁贞</option>
+                  <option>Ms Thơ</option>
+                  <option>Ms Cầm</option>
+                  <option>Mr Lợi</option>
+                  <option>Ms Như Ý</option>
+                  <option>Ms Tuyền</option>
+                  <option>Ms Hồng</option>
+                </select>
+                <div class="errmsg" data-i18n="eChoose">Vui lòng chọn một mục</div>
+              </div>
+            </div>
+
+            <div class="field" data-f="slot">
+              <label class="lb"><span data-i18n="lSlot">Thời gian tham quan</span> <span class="req">*</span></label>
+              <div class="slots" id="slots"></div>
+              <div class="own-box" id="ownBox">
+                <div data-f="ownDate">
+                  <input type="date" id="ownDate" name="ownDate" aria-label="Ngày">
+                </div>
+                <div data-f="ownTime">
+                  <input type="time" id="ownTime" name="ownTime" step="900" aria-label="Giờ">
+                </div>
+              </div>
+              <div class="errmsg" id="slotErr" data-i18n="eSlot">Vui lòng chọn khung giờ hoặc nhập ngày giờ bạn muốn</div>
+            </div>
+
+            <div class="field">
+              <label class="lb" for="note" data-i18n="lNote">Ghi chú (không bắt buộc)</label>
+              <textarea id="note" name="note" data-i18n-ph="phNote" placeholder="Số người đi cùng, yêu cầu riêng…"></textarea>
+            </div>
+
+            <button class="btn submit" type="submit" id="sb" data-i18n="submit">Gửi đăng ký</button>
+            <p class="fine" data-i18n="fine">Thông tin của bạn chỉ dùng để xác nhận lịch tham quan.</p>
+            <p class="fine" id="sendErr" style="display:none;color:#B4533C" data-i18n="sendErr">Chưa gửi được. Vui lòng thử lại hoặc liên hệ người giới thiệu.</p>
+          </form>
+        </div>
+
+        <div class="done" id="done">
+          <div class="ic">✓</div>
+          <h3 data-i18n="doneTitle">Cảm ơn bạn!</h3>
+          <p data-i18n="doneText">Chúng tôi đã nhận đăng ký và sẽ liên hệ xác nhận lịch tham quan trong thời gian sớm nhất.</p>
+          <p id="doneSlot" style="font-weight:500;color:var(--copper)"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map" id="vi-tri">
+    <div class="wrap map-grid">
+      <div>
+        <div class="eyebrow" data-i18n="mapEyebrow">Vị trí</div>
+        <h2 class="h2" data-i18n="mapTitle">Đường đến Norton Park</h2>
+        <p class="addr"><b>Norton Park</b><span data-i18n="mapAddr">WPJ7+F5 Thuận Giao, Bình Dương, Việt Nam</span></p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=WPJ7%2BF5%20Thu%E1%BA%ADn%20Giao%2C%20B%C3%ACnh%20D%C6%B0%C6%A1ng%2C%20Vi%E1%BB%87t%20Nam" data-i18n="mapBtn">Chỉ đường Google Maps</a>
+      </div>
+      <iframe title="Bản đồ Norton Park" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=WPJ7%2BF5%20Thu%E1%BA%ADn%20Giao%2C%20B%C3%ACnh%20D%C6%B0%C6%A1ng%2C%20Vi%E1%BB%87t%20Nam&z=16&hl=vi&output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="img/logo.jpg" alt="Norton Park">
+  <div data-i18n="footer">Hình ảnh chỉ mang tính chất minh họa.</div>
+</footer>
+
+<script>
+/* ===== Cấu hình ===== */
+// Dán URL Web App của Google Apps Script (kết thúc bằng /exec) vào đây:
+const SHEET_URL = "";
+const FIXED_DATES = ["2026-12-12","2026-12-19","2026-12-26","2027-01-02","2027-01-09","2027-01-16"];
+const FIXED_TIME = "10:00 – 11:00";
+
+const T = {
+  vi:{
+    ctaShort:"Đăng ký", heroEyebrow:"Norton Park · Thuận Giao, Bình Dương", heroTitle:"Trải nghiệm căn hộ mẫu Norton Park",
+    heroText:"Tận mắt cảm nhận không gian sống chuẩn chuyên gia. Đăng ký khung giờ tham quan cố định vào sáng thứ Bảy, hoặc chọn lịch riêng phù hợp với bạn.",
+    ctaMain:"Đăng ký tham quan", ctaMap:"Xem vị trí", schedEyebrow:"Lịch tham quan", schedTitle:"Sáng thứ Bảy, 10:00 – 11:00",
+    schedText:"Đội ngũ tư vấn đón tiếp và hướng dẫn tham quan căn hộ mẫu theo các khung giờ dưới đây.",
+    schedNote:"Không phù hợp với lịch của bạn? <b>Bạn vẫn có thể tự chọn ngày và giờ</b> trong form đăng ký, chúng tôi sẽ liên hệ xác nhận.",
+    formEyebrow:"Đăng ký", formTitle:"Đặt lịch xem căn hộ mẫu", lName:"Họ và tên", phName:"Nguyễn Văn A",
+    lContact:"Số điện thoại / WeChat", phContact:"09xx xxx xxx hoặc WeChat ID", lUnit:"Căn hộ quan tâm", lRef:"Người giới thiệu",
+    optChoose:"— Chọn —", g1:"Bộ sưu tập chuẩn sống toàn cầu", g2:"Bộ sưu tập chuẩn sống đặc tuyển",
+    u1:"1 phòng ngủ+", u2:"2 phòng ngủ", u2p:"2 phòng ngủ+", u3:"3 phòng ngủ", uGarden:"Căn hộ sân vườn", uDuplexGarden:"Duplex sân vườn",
+    lSlot:"Thời gian tham quan", own:"Lịch riêng", ownSub:"Tự chọn ngày & giờ", lNote:"Ghi chú (không bắt buộc)", phNote:"Số người đi cùng, yêu cầu riêng…",
+    submit:"Gửi đăng ký", sending:"Đang gửi…", fine:"Thông tin của bạn chỉ dùng để xác nhận lịch tham quan.",
+    sendErr:"Chưa gửi được. Vui lòng thử lại hoặc liên hệ người giới thiệu.",
+    eRequired:"Vui lòng điền thông tin này", eChoose:"Vui lòng chọn một mục", eSlot:"Vui lòng chọn khung giờ hoặc nhập ngày giờ bạn muốn",
+    doneTitle:"Cảm ơn bạn!", doneText:"Chúng tôi đã nhận đăng ký và sẽ liên hệ xác nhận lịch tham quan trong thời gian sớm nhất.",
+    mapEyebrow:"Vị trí", mapTitle:"Đường đến Norton Park", mapAddr:"WPJ7+F5 Thuận Giao, Bình Dương, Việt Nam", mapBtn:"Chỉ đường Google Maps",
+    footer:"Hình ảnh chỉ mang tính chất minh họa.", dow:"Thứ Bảy", month:m=>"Tháng "+m, slotLabel:"Lịch tham quan"
+  },
+  zh:{
+    ctaShort:"预约", heroEyebrow:"Norton Park · 平阳省顺交坊", heroTitle:"预约参观 Norton Park 样板房",
+    heroText:"亲身感受专家级的生活空间。可预约周六上午的固定参观时段，也可按您的行程自选时间。",
+    ctaMain:"立即预约参观", ctaMap:"查看位置", schedEyebrow:"参观时间", schedTitle:"周六上午 10:00 – 11:00",
+    schedText:"顾问团队将在以下时段接待并带您参观样板房。",
+    schedNote:"时间不合适？<b>您也可以在表格中自选日期和时间</b>，我们会与您联系确认。",
+    formEyebrow:"预约", formTitle:"预约参观样板房", lName:"姓名", phName:"您的姓名",
+    lContact:"电话 / 微信", phContact:"电话号码或微信号", lUnit:"感兴趣的户型", lRef:"推荐人",
+    optChoose:"— 请选择 —", g1:"全球标准生活系列", g2:"臻选生活系列",
+    u1:"1房+", u2:"2房", u2p:"2房+", u3:"3房", uGarden:"花园洋房", uDuplexGarden:"花园复式",
+    lSlot:"参观时间", own:"自选时间", ownSub:"选择日期和时间", lNote:"备注（选填）", phNote:"同行人数、特别需求…",
+    submit:"提交预约", sending:"提交中…", fine:"您的信息仅用于确认参观安排。",
+    sendErr:"提交失败，请重试或联系您的推荐人。",
+    eRequired:"请填写此项", eChoose:"请选择一项", eSlot:"请选择时段或填写您希望的日期和时间",
+    doneTitle:"感谢您的预约！", doneText:"我们已收到您的信息，将尽快与您联系确认参观时间。",
+    mapEyebrow:"位置", mapTitle:"前往 Norton Park", mapAddr:"WPJ7+F5 Thuận Giao, Bình Dương, 越南", mapBtn:"Google 地图导航",
+    footer:"图片仅供参考。", dow:"星期六", month:m=>m+"月", slotLabel:"参观时间"
+  }
+};
+let lang = (location.hash==="#zh"||/^zh/i.test(navigator.language||"")) ? "zh" : "vi";
+
+function pad(n){return String(n).padStart(2,"0")}
+function fmt(iso){const [y,m,d]=iso.split("-");return d+"/"+m+"/"+y}
+
+function renderDates(){
+  const t=T[lang];
+  document.getElementById("dates").innerHTML = FIXED_DATES.map(iso=>{
+    const [y,m,d]=iso.split("-");
+    return `<div class="date"><div class="dow">${t.dow}</div><div class="d">${d}</div><div class="m">${t.month(+m)} · ${y}</div><div class="t">${FIXED_TIME}</div></div>`;
+  }).join("");
+  const sel = document.querySelector('input[name=slot]:checked'); const cur = sel?sel.value:"";
+  document.getElementById("slots").innerHTML = FIXED_DATES.map(iso=>
+    `<label class="slot"><input type="radio" name="slot" value="${iso}"><span><b>${fmt(iso)}</b>${t.dow} · ${FIXED_TIME}</span></label>`
+  ).join("") + `<label class="slot own"><input type="radio" name="slot" value="own"><span><b>${t.own}</b>${t.ownSub}</span></label>`;
+  if(cur){const r=document.querySelector(`input[name=slot][value="${cur}"]`); if(r) r.checked=true;}
+}
+
+function applyLang(){
+  const t=T[lang];
+  document.documentElement.lang = lang==="zh"?"zh-CN":"vi";
+  document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n; if(typeof t[k]==="string") e.textContent=t[k]});
+  document.querySelectorAll("[data-i18n-html]").forEach(e=>{e.innerHTML=t[e.dataset.i18nHtml]});
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>{e.placeholder=t[e.dataset.i18nPh]});
+  document.querySelectorAll("[data-i18n-label]").forEach(e=>{e.label=t[e.dataset.i18nLabel]});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  renderDates(); toggleOwn();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;applyLang()}));
+
+const ownBox=document.getElementById("ownBox");
+function toggleOwn(){const s=document.querySelector('input[name=slot]:checked'); ownBox.classList.toggle("show", !!s && s.value==="own")}
+document.getElementById("slots").addEventListener("change",()=>{toggleOwn(); document.querySelector('[data-f=slot]').classList.remove("err")});
+// Không cho chọn ngày trong quá khứ
+(()=>{const d=new Date();document.getElementById("ownDate").min=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())})();
+
+const f=document.getElementById("f");
+const v=id=>document.getElementById(id).value;
+f.addEventListener("input",e=>{const w=e.target.closest(".field"); if(w) w.classList.remove("err")});
+
+f.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const t=T[lang]; let ok=true;
+  const need=(id)=>{const el=document.getElementById(id); const bad=!el.value.trim(); el.closest(".field").classList.toggle("err",bad); if(bad) ok=false;};
+  ["name","contact","unit","referrer"].forEach(need);
+  const s=document.querySelector('input[name=slot]:checked');
+  let slotText="", visitDate="", visitTime="", slotType="";
+  if(!s){ ok=false; }
+  else if(s.value==="own"){
+    visitDate=document.getElementById("ownDate").value; visitTime=document.getElementById("ownTime").value;
+    if(!visitDate||!visitTime) ok=false;
+    slotType="Lịch riêng"; slotText = visitDate&&visitTime ? fmt(visitDate)+" "+visitTime : "";
+  } else {
+    visitDate=s.value; visitTime=FIXED_TIME; slotType="Khung giờ cố định"; slotText=fmt(s.value)+" · "+FIXED_TIME;
+  }
+  document.querySelector('[data-f=slot]').classList.toggle("err", !s || (s.value==="own" && (!visitDate||!visitTime)));
+  if(!ok){ const first=document.querySelector(".field.err"); if(first) first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(f.elements.website.value) return; // bot
+
+  const data = new URLSearchParams({
+    name:v("name").trim(), contact:v("contact").trim(), unit:v("unit"), referrer:v("referrer"),
+    slotType, visitDate:visitDate?fmt(visitDate):"", visitTime, note:v("note").trim(),
+    lang, page:location.href.split("#")[0], userAgent:navigator.userAgent.slice(0,180)
+  });
+  const sb=document.getElementById("sb"); sb.disabled=true; sb.textContent=t.sending;
+  document.getElementById("sendErr").style.display="none";
+  try{
+    if(!SHEET_URL) throw new Error("SHEET_URL chưa được cấu hình");
+    await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:data});
+    document.getElementById("formWrap").style.display="none";
+    document.getElementById("done").style.display="block";
+    document.getElementById("doneSlot").textContent = t.slotLabel+": "+slotText;
+    document.getElementById("done").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(err){
+    console.error(err);
+    document.getElementById("sendErr").style.display="block";
+  }finally{ sb.disabled=false; sb.textContent=t.submit; }
+});
+
+applyLang();
+</script>
+</body>
+</html>
