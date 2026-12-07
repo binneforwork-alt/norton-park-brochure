@@ -108,6 +108,11 @@
   .addr b{display:block;font:500 22px var(--serif);color:#fff;margin-bottom:4px}
 
 
+  .ebro{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;background:var(--beige);border:1px solid var(--line);border-radius:14px;padding:14px 18px;transition:background .2s}
+  .ebro:hover{background:#EDE5D6}
+  .ebro small{display:block;font:500 11px var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--copper)}
+  .ebro b{font:500 20px var(--serif);color:var(--brown)}
+  .ebro i{font-style:normal;font-size:22px;color:var(--copper)}
   /* Partner */
   .partner{background:var(--cream)}
   .partner-card{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px)}
@@ -158,6 +163,7 @@
       <p data-i18n="heroText">Tận mắt cảm nhận không gian sống chuẩn chuyên gia. Đăng ký khung giờ tham quan cố định vào sáng thứ Bảy, hoặc chọn lịch riêng phù hợp với bạn.</p>
       <div class="cta">
         <a class="btn" href="#dang-ky" data-i18n="ctaMain">Đăng ký tham quan</a>
+        <a class="btn ghost brochure-link" href="https://binneforwork-alt.github.io/norton-park-brochure/#vi" target="_blank" rel="noopener" data-i18n="ctaBrochure">Xem E-Brochure</a>
         <a class="btn ghost" href="#vi-tri" data-i18n="ctaMap">Xem vị trí</a>
       </div>
     </div>
@@ -179,6 +185,7 @@
         <img class="big" src="img/living.jpg" alt="" loading="lazy">
         <img class="sm" src="img/bedroom.jpg" alt="" loading="lazy">
         <img class="sm" src="img/duplex.jpg" alt="" loading="lazy">
+        <a class="ebro brochure-link" href="https://binneforwork-alt.github.io/norton-park-brochure/#vi" target="_blank" rel="noopener"><span><small data-i18n="ebroSmall">E-Brochure Norton Park</small><b data-i18n="ebroText">Xem toàn bộ brochure dự án</b></span><i>→</i></a>
       </div>
 
       <div class="card">
@@ -306,7 +313,7 @@
 <footer>
   <img src="img/logo.jpg" alt="Norton Park">
   <div data-i18n="footer">Hình ảnh chỉ mang tính chất minh họa.</div>
-  <div style="margin-top:6px">KCN Việt Hương · Hotline <a href="tel:+84877407788" style="color:#E0C7AC;text-decoration:none">(+84) 877 407 788</a></div>
+  <div style="margin-top:6px"><a class="brochure-link" href="https://binneforwork-alt.github.io/norton-park-brochure/#vi" target="_blank" rel="noopener" style="color:#E0C7AC;text-decoration:none">E-Brochure</a> · KCN Việt Hương · Hotline <a href="tel:+84877407788" style="color:#E0C7AC;text-decoration:none">(+84) 877 407 788</a></div>
 </footer>
 
 <script>
@@ -320,7 +327,7 @@ const T = {
   vi:{
     ctaShort:"Đăng ký", heroEyebrow:"Norton Park · Thuận Giao, Bình Dương", heroTitle:"Trải nghiệm căn hộ mẫu Norton Park",
     heroText:"Tận mắt cảm nhận không gian sống chuẩn chuyên gia. Đăng ký khung giờ tham quan cố định vào sáng thứ Bảy, hoặc chọn lịch riêng phù hợp với bạn.",
-    ctaMain:"Đăng ký tham quan", ctaMap:"Xem vị trí", schedEyebrow:"Lịch tham quan", schedTitle:"Sáng thứ Bảy, 10:00 – 11:00",
+    ctaMain:"Đăng ký tham quan", ctaMap:"Xem vị trí", ctaBrochure:"Xem E-Brochure", ebroSmall:"E-Brochure Norton Park", ebroText:"Xem toàn bộ brochure dự án", schedEyebrow:"Lịch tham quan", schedTitle:"Sáng thứ Bảy, 10:00 – 11:00",
     schedText:"Đội ngũ tư vấn đón tiếp và hướng dẫn tham quan căn hộ mẫu theo các khung giờ dưới đây.",
     schedNote:"Không phù hợp với lịch của bạn? <b>Bạn vẫn có thể tự chọn ngày và giờ</b> trong form đăng ký, chúng tôi sẽ liên hệ xác nhận.",
     formEyebrow:"Đăng ký", formTitle:"Đặt lịch xem căn hộ mẫu", lName:"Họ và tên", phName:"Nguyễn Văn A",
@@ -338,7 +345,7 @@ const T = {
   zh:{
     ctaShort:"预约", heroEyebrow:"Norton Park · 平阳省顺交坊", heroTitle:"预约参观 Norton Park 样板房",
     heroText:"亲身感受专家级的生活空间。可预约周六上午的固定参观时段，也可按您的行程自选时间。",
-    ctaMain:"立即预约参观", ctaMap:"查看位置", schedEyebrow:"参观时间", schedTitle:"周六上午 10:00 – 11:00",
+    ctaMain:"立即预约参观", ctaMap:"查看位置", ctaBrochure:"电子楼书", ebroSmall:"Norton Park 电子楼书", ebroText:"浏览完整项目楼书", schedEyebrow:"参观时间", schedTitle:"周六上午 10:00 – 11:00",
     schedText:"顾问团队将在以下时段接待并带您参观样板房。",
     schedNote:"时间不合适？<b>您也可以在表格中自选日期和时间</b>，我们会与您联系确认。",
     formEyebrow:"预约", formTitle:"预约参观样板房", lName:"姓名", phName:"您的姓名",
@@ -380,6 +387,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>{e.placeholder=t[e.dataset.i18nPh]});
   document.querySelectorAll("[data-i18n-label]").forEach(e=>{e.label=t[e.dataset.i18nLabel]});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  document.querySelectorAll(".brochure-link").forEach(a=>{a.href="https://binneforwork-alt.github.io/norton-park-brochure/"+(lang==="vi"?"#vi":"#en")});
   renderDates(); toggleOwn();
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;applyLang()}));
