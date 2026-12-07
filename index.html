@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norton Park E-Brochure</title>
+<meta name="description" content="Norton Park – A Gamuda Land Community. E-brochure: Tiếng Việt, English, 한국어.">
+<meta property="og:title" content="Norton Park E-Brochure">
+<meta property="og:image" content="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Be+Vietnam+Pro:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, premium, the brochure speaks; the page only frames it.
+   IDEA: a leather-bound brochure laid open on a chocolate table under warm light.
+   PICTURE: the flipbook itself, as large as the screen allows.
+   COLOUR and TYPE: Norton Park chocolate #4e3c34, copper #c89a7a, sage #a9ae94, cream #e9e0cc; Marcellus caps + Be Vietnam Pro.
+   LAYOUT: slim header with language pills, book centred, controls under it, other-language covers below. */
+:root{color-scheme:dark;--bg:#4a3931;--bg2:#3b2d27;--ink:#f1e9dc;--mute:#c9b8a6;--cu:#d3a383;--cu2:#9c6f55;--sage:#a9ae94;--cream:#e9e0cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro','Noto Sans KR','Noto Sans SC',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:var(--cu)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px max(4vw,16px);border-bottom:1px solid rgba(211,163,131,.25)}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand b{font:400 26px/1 Marcellus,serif;letter-spacing:.14em;background:linear-gradient(100deg,#b07b5d,#f0c9ad 45%,#a8735a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-size:13px;color:var(--mute);margin-top:4px;letter-spacing:.02em}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(211,163,131,.45);background:transparent;cursor:pointer;font-size:15px;transition:background .2s,color .2s}
+.langs button:hover{background:rgba(211,163,131,.14)}
+.langs button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#2d211c;font-weight:500}
+button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.stage{position:relative;padding:clamp(16px,3vw,36px) max(3vw,12px) 12px;background:radial-gradient(ellipse 70% 60% at 50% 42%,#6a5246 0%,var(--bg) 60%,var(--bg2) 100%)}
+.head{text-align:center;margin:0 auto 14px;max-width:900px}
+.head h1{font:400 clamp(24px,3.4vw,40px)/1.1 Marcellus,'Noto Sans KR',serif;margin:0;letter-spacing:.04em;text-wrap:balance;color:var(--cream)}
+.head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bookwrap{position:relative;margin:0 auto;width:100%;max-width:min(1500px,calc((100svh - 300px) * 1.933))}
+.bookwrap.single{max-width:min(760px,calc((100svh - 300px) * .966))}
+.book{margin:0 auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.page{background:#5a463c}
+.page img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;pointer-events:none}
+.wait[hidden]{display:none}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px auto 4px;max-width:760px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid rgba(211,163,131,.5);background:rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:rgba(211,163,131,.2)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.range{flex:1 1 220px;display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--cu);height:44px;cursor:pointer}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;color:var(--cream);min-width:7.5em;text-align:center}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 0;padding-bottom:18px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);background:var(--bg2)}
+.band h2{font:400 clamp(22px,2.6vw,30px)/1.1 Marcellus,'Noto Sans KR',serif;margin:0 0 20px;color:var(--cream);text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));max-width:800px;margin:0 auto;gap:22px}
+.card{display:block;text-align:start;background:none;border:0;padding:0;cursor:pointer}
+.card img{display:block;width:100%;aspect-ratio:1100/1138;object-fit:cover;border-radius:3px;box-shadow:0 14px 26px rgba(0,0,0,.4);transition:transform .25s}
+.card:hover img{transform:translateY(-4px)}
+.card span{display:block;margin-top:10px;font-size:15px}
+.card small{color:var(--mute);font-size:13px}
+.card[aria-current=true] img{outline:2px solid var(--cu);outline-offset:4px}
+footer{padding:22px max(5vw,16px);text-align:center;font-size:13px;color:var(--mute);background:#30241f}
+.stage:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#2b201b}
+.stage:fullscreen .head{display:none}
+.stage:fullscreen .bookwrap{max-width:min(100vw - 24px,calc((100vh - 120px) * 1.933))}
+.stage:fullscreen .bookwrap.single{max-width:calc((100vh - 120px) * .966)}
+@media(max-width:600px){.brand b{font-size:21px}.top{justify-content:center;text-align:center}.brand{align-items:center}.num{min-width:6em}}
+@media(prefers-reduced-motion:reduce){.card img,.langs button{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>NORTON PARK</b><small>A Gamuda Land Community</small></div>
+  <nav class="langs" id="langs" aria-label="Language"></nav>
+</header>
+
+<section class="stage" id="stage">
+  <div class="head"><h1 id="tag">Norton Park</h1><p id="read">E-Brochure</p></div>
+  <div class="bookwrap" id="wrap"><div class="wait" id="wait">Loading…</div></div>
+  <div class="bar">
+    <button class="ib" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="range"><input type="range" id="rng" min="1" max="86" value="1" aria-label="Page"><span class="num" id="num">1 / 86</span></div>
+    <button class="ib" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="ib" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <p class="hint" id="hint"></p>
+</section>
+
+<section class="band">
+  <h2 id="other">Brochure</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<footer>Norton Park · A Gamuda Land Community</footer>
+
+<script src="langs.js"></script>
+<script src="page-flip.js"></script>
+<script>
+{
+  const L = window.BROCHURES || [];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const src = (code, i) => `brochures/${code}/${String(i + 1).padStart(3, '0')}.jpg`;
+  const wrap = $('wrap'), rng = $('rng');
+  let cur = null, pf = null, idx = 0;
+
+  const pick = () => {
+    const h = location.hash.slice(1);
+    if (L.some(l => l.code === h)) return h;
+    let saved = null; try { saved = localStorage.getItem('np-lang'); } catch (e) {}
+    if (L.some(l => l.code === saved)) return saved;
+    const nav = (navigator.language || '').slice(0, 2).toLowerCase();
+    return (L.find(l => l.code === nav) || L[0]).code;
+  };
+
+  const loadNear = i => {
+    if (!pf) return;
+    wrap.querySelectorAll('.page img').forEach((img, k) => {
+      if (!img.src && Math.abs(k - i) <= 5) img.src = img.dataset.src;
+    });
+  };
+
+  const update = i => {
+    idx = i; const n = cur.pages, u = cur.ui;
+    rng.max = n; rng.value = i + 1;
+    const label = i === 0 ? u.first : i === n - 1 ? u.last : null;
+    const portrait = pf && pf.getOrientation() === 'portrait';
+    const pair = !portrait && i > 0 && i < n - 1 ? (i % 2 ? [i + 1, i + 2] : [i, i + 1]) : null;
+    $('num').textContent = label ? `${label} · ${i + 1} / ${n}` : pair ? `${pair[0]}–${pair[1]} / ${n}` : `${i + 1} / ${n}`;
+    $('prev').disabled = i === 0; $('next').disabled = i >= n - 1;
+    loadNear(i);
+  };
+
+  const build = (code, start) => {
+    cur = L.find(l => l.code === code);
+    const u = cur.ui;
+    document.documentElement.lang = code;
+    $('tag').textContent = u.tag; $('read').textContent = u.read; $('hint').textContent = u.hint;
+    $('other').textContent = u.other; $('wait').textContent = u.loading;
+    $('prev').setAttribute('aria-label', u.prev); $('next').setAttribute('aria-label', u.next);
+    $('full').setAttribute('aria-label', u.full); rng.setAttribute('aria-label', u.page);
+    $('langs').setAttribute('aria-label', u.lang);
+    $('langs').innerHTML = L.map(l => `<button data-l="${esc(l.code)}" aria-pressed="${l.code === code}">${esc(l.label)}</button>`).join('');
+    $('cards').innerHTML = L.map(l => `<button class="card" data-l="${esc(l.code)}" aria-current="${l.code === code}"><img loading="lazy" src="${esc(src(l.code, 0))}" alt="${esc(l.label)}"><span>${esc(l.label)}</span><small>${esc(l.ui.open)} · ${esc(l.pages)} ${esc(l.ui.page.toLowerCase())}</small></button>`).join('');
+
+    if (pf) { try { pf.destroy(); } catch (e) {} pf = null; }
+    const el = document.createElement('div'); el.className = 'book'; wrap.appendChild(el);
+    el.innerHTML = Array.from({length: cur.pages}, (_, i) =>
+      `<div class="page"${i === 0 || i === cur.pages - 1 ? ' data-density="hard"' : ''}><img alt="${esc(cur.ui.page)} ${i + 1}" data-src="${esc(src(code, i))}"></div>`).join('');
+    const first = Math.min(start || 0, cur.pages - 1);
+    el.querySelectorAll('.page img').forEach((img, k) => { if (Math.abs(k - first) <= 5) img.src = img.dataset.src; });
+    pf = new St.PageFlip(el, {
+      width: 550, height: 569, size: 'stretch', minWidth: 300, maxWidth: 1100, minHeight: 145, maxHeight: 1138,
+      showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: .45, flippingTime: 800, startPage: first
+    });
+    pf.loadFromHTML(el.querySelectorAll('.page'));
+    pf.on('flip', e => update(e.data));
+    pf.on('changeOrientation', e => { wrap.classList.toggle('single', e.data === 'portrait'); update(idx); });
+    pf.on('init', e => { $('wait').hidden = true; wrap.classList.toggle('single', e.data.mode === 'portrait'); update(e.data.page); });
+    try { localStorage.setItem('np-lang', code); } catch (e) {}
+    if (location.hash.slice(1) !== code) history.replaceState(null, '', '#' + code);
+  };
+
+  const go = code => { if (!cur || code !== cur.code) build(code, idx); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return;
+    go(b.dataset.l); if (b.classList.contains('card')) $('stage').scrollIntoView({behavior: 'smooth'}); });
+  $('prev').addEventListener('click', () => pf && pf.flipPrev());
+  $('next').addEventListener('click', () => pf && pf.flipNext());
+  rng.addEventListener('input', () => { $('num').textContent = `${rng.value} / ${cur.pages}`; });
+  rng.addEventListener('change', () => { const i = +rng.value - 1; loadNear(i); pf && pf.turnToPage(i); update(i); });
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input')) return;
+    if (e.key === 'ArrowRight') { pf && pf.flipNext(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { pf && pf.flipPrev(); e.preventDefault(); }
+  });
+  $('full').addEventListener('click', async () => {
+    try { if (document.fullscreenElement) await document.exitFullscreen(); else await $('stage').requestFullscreen(); }
+    catch (e) { $('full').disabled = true; }
+  });
+  document.addEventListener('fullscreenchange', () => setTimeout(() => window.dispatchEvent(new Event('resize')), 120));
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (L.some(l => l.code === h)) go(h); });
+
+  if (window.St && L.length) build(pick(), 0);
+  else $('wait').textContent = 'Không tải được trình xem. Vui lòng tải lại trang.';
+}
+</script>
+</body>
+</html>
