@@ -28,7 +28,7 @@
   .bar img{height:44px;width:auto}
   .bar .right{display:flex;gap:10px;align-items:center}
   .lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
-  .lang button{background:none;border:0;color:#F3F0E8;font:500 12px var(--sans);padding:6px 12px;cursor:pointer;letter-spacing:.5px}
+  .lang button{background:none;border:0;color:#F3F0E8;font:500 12px var(--sans);padding:6px 10px;cursor:pointer;letter-spacing:.5px}
   .lang button.on{background:var(--copper-soft)}
   .btn{display:inline-block;border:0;border-radius:999px;background:var(--copper);color:#fff;font:500 13px var(--sans);letter-spacing:1.4px;text-transform:uppercase;padding:12px 26px;text-decoration:none;cursor:pointer;transition:background .2s}
   .btn:hover{background:var(--copper-soft)}
@@ -83,6 +83,7 @@
   .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
   .slot input{position:absolute;opacity:0;pointer-events:none}
   .slot span{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--cream);cursor:pointer;font-size:13px;line-height:1.35;transition:all .15s}
+  .slot span{white-space:nowrap}
   .slot span b{display:block;font-weight:500;color:var(--brown);font-size:14px}
   .slot input:checked + span{border-color:var(--copper);background:#F6EEE5;box-shadow:inset 0 0 0 1px var(--copper)}
   .slot input:focus-visible + span{box-shadow:0 0 0 3px rgba(167,128,97,.3)}
@@ -147,8 +148,10 @@
 <header class="bar">
   <a href="#top" aria-label="Norton Park"><img src="img/logo.jpg" alt="Norton Park – A Gamuda Land Community"></a>
   <div class="right">
-    <div class="lang" role="group" aria-label="Ngôn ngữ">
+    <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="vi" class="on">VI</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ko">한국어</button>
       <button type="button" data-lang="zh">中文</button>
     </div>
     <a class="btn" href="#dang-ky" data-i18n="ctaShort">Đăng ký</a>
@@ -342,6 +345,42 @@ const T = {
     mapEyebrow:"Vị trí", mapTitle:"Đường đến Norton Park", mapAddr:"WPJ7+F5 Thuận Giao, Bình Dương, Việt Nam", mapBtn:"Chỉ đường Google Maps",
     footer:"Hình ảnh chỉ mang tính chất minh họa.", partnerEyebrow:"Đối tác của Norton Park", partnerName:"KCN Việt Hương", partnerAddr:"Lô D1, KCN Việt Hương, Phường Thuận Giao, Thành phố Hồ Chí Minh, Việt Nam", doneHelp:"Cần hỗ trợ ngay? Gọi hotline", dow:"Thứ Bảy", month:m=>"Tháng "+m, slotLabel:"Lịch tham quan"
   },
+  en:{
+    ctaShort:"Register", heroEyebrow:"Norton Park · Thuan Giao, Binh Duong", heroTitle:"Visit the Norton Park show units",
+    heroText:"See and feel expert-crafted living spaces for yourself. Book a fixed Saturday-morning tour slot, or choose a time that suits your own schedule.",
+    ctaMain:"Book a visit", ctaMap:"View location", ctaBrochure:"View E-Brochure", ebroSmall:"Norton Park E-Brochure", ebroText:"Browse the full project brochure", schedEyebrow:"Tour schedule", schedTitle:"Saturday mornings, 10:00 – 11:00",
+    schedText:"Our consultants will welcome you and guide you through the show units at the times below.",
+    schedNote:"None of these work for you? <b>You can still pick your own date and time</b> in the form, and we will contact you to confirm.",
+    formEyebrow:"Register", formTitle:"Book a show unit visit", lName:"Full name", phName:"Your name",
+    lContact:"Phone / WeChat", phContact:"Phone number or WeChat ID", lUnit:"Unit type of interest", lRef:"Referred by",
+    optChoose:"— Select —", g1:"Global Living Collection", g2:"Signature Living Collection",
+    u1:"1 bedroom+", u2:"2 bedrooms", u2p:"2 bedrooms+", u3:"3 bedrooms", uGarden:"Garden apartment", uDuplexGarden:"Garden duplex",
+    lSlot:"Visit time", own:"My own time", ownSub:"Pick a date & time", lNote:"Notes (optional)", phNote:"Number of guests, special requests…",
+    submit:"Submit", sending:"Sending…", fine:"Your details are only used to confirm your visit.",
+    sendErr:"Could not send. Please try again or contact your referrer.",
+    eRequired:"Please fill in this field", eChoose:"Please select an option", eSlot:"Please choose a slot or enter your preferred date and time",
+    doneTitle:"Thank you!", doneText:"We have received your registration and will contact you shortly to confirm your visit.",
+    mapEyebrow:"Location", mapTitle:"Getting to Norton Park", mapAddr:"WPJ7+F5 Thuan Giao, Binh Duong, Vietnam", mapBtn:"Directions on Google Maps",
+    footer:"Images are for illustration only.", partnerEyebrow:"Norton Park partner", partnerName:"Viet Huong Industrial Park", partnerAddr:"Lot D1, Viet Huong Industrial Park, Thuan Giao Ward, Ho Chi Minh City, Vietnam", doneHelp:"Need help now? Call our hotline", dow:"Saturday", dowShort:"Sat", month:m=>["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1], slotLabel:"Your visit"
+  },
+  ko:{
+    ctaShort:"신청", heroEyebrow:"Norton Park · 빈즈엉 투언자오", heroTitle:"Norton Park 모델하우스 방문 신청",
+    heroText:"전문가가 설계한 주거 공간을 직접 경험해 보세요. 토요일 오전 정기 투어를 예약하거나, 원하시는 날짜와 시간을 직접 선택하실 수 있습니다.",
+    ctaMain:"방문 신청하기", ctaMap:"위치 보기", ctaBrochure:"E-브로슈어 보기", ebroSmall:"Norton Park E-브로슈어", ebroText:"프로젝트 브로슈어 전체 보기", schedEyebrow:"투어 일정", schedTitle:"토요일 오전 10:00 – 11:00",
+    schedText:"상담팀이 아래 시간에 맞춰 모델하우스를 안내해 드립니다.",
+    schedNote:"일정이 맞지 않으신가요? <b>신청서에서 원하시는 날짜와 시간을 직접 선택</b>하시면 확인 연락을 드리겠습니다.",
+    formEyebrow:"신청", formTitle:"모델하우스 방문 예약", lName:"성함", phName:"성함을 입력하세요",
+    lContact:"전화번호 / WeChat", phContact:"전화번호 또는 WeChat ID", lUnit:"관심 타입", lRef:"소개자",
+    optChoose:"— 선택 —", g1:"글로벌 리빙 컬렉션", g2:"시그니처 리빙 컬렉션",
+    u1:"1베드룸+", u2:"2베드룸", u2p:"2베드룸+", u3:"3베드룸", uGarden:"가든 아파트", uDuplexGarden:"가든 듀플렉스",
+    lSlot:"방문 시간", own:"직접 선택", ownSub:"날짜와 시간 선택", lNote:"메모 (선택)", phNote:"동행 인원, 요청 사항…",
+    submit:"신청하기", sending:"전송 중…", fine:"입력하신 정보는 방문 일정 확인에만 사용됩니다.",
+    sendErr:"전송하지 못했습니다. 다시 시도하시거나 소개자에게 연락해 주세요.",
+    eRequired:"이 항목을 입력해 주세요", eChoose:"항목을 선택해 주세요", eSlot:"시간대를 선택하거나 원하시는 날짜와 시간을 입력해 주세요",
+    doneTitle:"감사합니다!", doneText:"신청이 접수되었습니다. 빠른 시일 내에 연락드려 방문 일정을 확인해 드리겠습니다.",
+    mapEyebrow:"위치", mapTitle:"Norton Park 오시는 길", mapAddr:"WPJ7+F5 Thuận Giao, Bình Dương, 베트남", mapBtn:"Google 지도 길찾기",
+    footer:"이미지는 이해를 돕기 위한 것입니다.", partnerEyebrow:"Norton Park 파트너", partnerName:"비엣흐엉 산업단지 (KCN Việt Hương)", partnerAddr:"베트남 호치민시 투언자오동 비엣흐엉 산업단지 D1 부지 (Lô D1, KCN Việt Hương, Phường Thuận Giao)", doneHelp:"바로 문의하시려면 핫라인으로 전화 주세요", dow:"토요일", dowShort:"토", month:m=>m+"월", slotLabel:"방문 일정"
+  },
   zh:{
     ctaShort:"预约", heroEyebrow:"Norton Park · 平阳省顺交坊", heroTitle:"预约参观 Norton Park 样板房",
     heroText:"亲身感受专家级的生活空间。可预约周六上午的固定参观时段，也可按您的行程自选时间。",
@@ -358,10 +397,11 @@ const T = {
     eRequired:"请填写此项", eChoose:"请选择一项", eSlot:"请选择时段或填写您希望的日期和时间",
     doneTitle:"感谢您的预约！", doneText:"我们已收到您的信息，将尽快与您联系确认参观时间。",
     mapEyebrow:"位置", mapTitle:"前往 Norton Park", mapAddr:"WPJ7+F5 Thuận Giao, Bình Dương, 越南", mapBtn:"Google 地图导航",
-    footer:"图片仅供参考。", partnerEyebrow:"Norton Park 合作伙伴", partnerName:"越香工业园 (KCN Việt Hương)", partnerAddr:"越南胡志明市顺交坊越香工业园 D1 地块（Lô D1, KCN Việt Hương, Phường Thuận Giao）", doneHelp:"需要即时协助？请拨打热线", dow:"星期六", month:m=>m+"月", slotLabel:"参观时间"
+    footer:"图片仅供参考。", partnerEyebrow:"Norton Park 合作伙伴", partnerName:"越香工业园 (KCN Việt Hương)", partnerAddr:"越南胡志明市顺交坊越香工业园 D1 地块（Lô D1, KCN Việt Hương, Phường Thuận Giao）", doneHelp:"需要即时协助？请拨打热线", dow:"星期六", dowShort:"周六", month:m=>m+"月", slotLabel:"参观时间"
   }
 };
-let lang = (location.hash==="#zh"||/^zh/i.test(navigator.language||"")) ? "zh" : "vi";
+const LANGS=["vi","en","ko","zh"];
+let lang = (()=>{const h=location.hash.slice(1); if(LANGS.includes(h)) return h; const n=(navigator.language||"").slice(0,2).toLowerCase(); return LANGS.includes(n)?n:"vi";})();
 
 function pad(n){return String(n).padStart(2,"0")}
 function fmt(iso){const [y,m,d]=iso.split("-");return d+"/"+m+"/"+y}
@@ -374,23 +414,23 @@ function renderDates(){
   }).join("");
   const sel = document.querySelector('input[name=slot]:checked'); const cur = sel?sel.value:"";
   document.getElementById("slots").innerHTML = FIXED_DATES.map(iso=>
-    `<label class="slot"><input type="radio" name="slot" value="${iso}"><span><b>${fmt(iso)}</b>${t.dow} · ${FIXED_TIME}</span></label>`
+    `<label class="slot"><input type="radio" name="slot" value="${iso}"><span><b>${fmt(iso)}</b>${t.dowShort||t.dow} · ${FIXED_TIME}</span></label>`
   ).join("") + `<label class="slot own"><input type="radio" name="slot" value="own"><span><b>${t.own}</b>${t.ownSub}</span></label>`;
   if(cur){const r=document.querySelector(`input[name=slot][value="${cur}"]`); if(r) r.checked=true;}
 }
 
 function applyLang(){
   const t=T[lang];
-  document.documentElement.lang = lang==="zh"?"zh-CN":"vi";
+  document.documentElement.lang = {vi:"vi",en:"en",ko:"ko",zh:"zh-CN"}[lang];
   document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n; if(typeof t[k]==="string") e.textContent=t[k]});
   document.querySelectorAll("[data-i18n-html]").forEach(e=>{e.innerHTML=t[e.dataset.i18nHtml]});
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>{e.placeholder=t[e.dataset.i18nPh]});
   document.querySelectorAll("[data-i18n-label]").forEach(e=>{e.label=t[e.dataset.i18nLabel]});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
-  document.querySelectorAll(".brochure-link").forEach(a=>{a.href="https://binneforwork-alt.github.io/norton-park-brochure/"+(lang==="vi"?"#vi":"#en")});
+  document.querySelectorAll(".brochure-link").forEach(a=>{a.href="https://binneforwork-alt.github.io/norton-park-brochure/"+"#"+lang});
   renderDates(); toggleOwn();
 }
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;applyLang()}));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;history.replaceState(null,"","#"+lang);applyLang()}));
 
 const ownBox=document.getElementById("ownBox");
 function toggleOwn(){const s=document.querySelector('input[name=slot]:checked'); ownBox.classList.toggle("show", !!s && s.value==="own")}
