@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Norton Park E-Brochure</title>
-<meta name="description" content="Norton Park – A Gamuda Land Community. E-brochure: Tiếng Việt, English, 한국어.">
+<meta name="description" content="Norton Park – A Gamuda Land Community. E-brochure: Tiếng Việt, English, 한국어, 中文.">
 <meta property="og:title" content="Norton Park E-Brochure">
 <meta property="og:image" content="thumb.jpg">
 <meta name="theme-color" content="#3b2d27">
@@ -65,7 +65,8 @@ input[type=range]{flex:1;accent-color:var(--cu);height:44px;cursor:pointer;margi
 .band h2{font:400 clamp(22px,2.6vw,30px)/1.1 Marcellus,'Noto Sans KR',serif;margin:0 0 20px;color:#efe2cf;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px;max-width:780px;margin:0 auto}
 .card{display:block;text-align:start;background:none;border:0;padding:0;cursor:pointer}
-.card img{display:block;width:100%;aspect-ratio:1100/1138;object-fit:cover;border-radius:3px;box-shadow:0 14px 26px rgba(0,0,0,.4);transition:transform .25s}
+.card i{display:flex;align-items:flex-end;width:100%;aspect-ratio:1100/1138}
+.card img{display:block;width:100%;border-radius:3px;box-shadow:0 14px 26px rgba(0,0,0,.4);transition:transform .25s}
 .card:hover img{transform:translateY(-4px)}
 .card span{display:block;margin-top:10px;font-size:15px}
 .card small{color:var(--mute);font-size:13px}
@@ -92,7 +93,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
 .gp h3{margin:0;font:400 20px/1.2 Marcellus,'Noto Sans KR',serif}
 .gg{overflow-y:auto;padding:16px calc(16px + var(--sr)) calc(24px + var(--sb)) calc(16px + var(--sl));display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;align-content:start;max-width:1200px;width:100%;margin:0 auto}
 .th{background:none;border:0;padding:0;cursor:pointer;text-align:center;font-size:12px;color:var(--mute)}
-.th img{display:block;width:100%;aspect-ratio:1100/1138;object-fit:cover;background:#5a463c;border-radius:2px;margin-bottom:6px;outline:2px solid transparent;outline-offset:2px}
+.th img{display:block;width:100%;object-fit:cover;background:#5a463c;border-radius:2px;margin-bottom:6px;outline:2px solid transparent;outline-offset:2px}
 .th:hover img{outline-color:rgba(211,163,131,.5)}
 .th[aria-current=true] img{outline-color:var(--cu)}
 .th[aria-current=true]{color:var(--ink)}
@@ -174,7 +175,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const nn = i => String(i + 1).padStart(3, '0');
   const src = (code, i, kind) => `brochures/${code}/${kind ? kind + '/' : ''}${nn(i)}.jpg`;
-  const RATIO = 1100 / 1138;
+  const BASE = 1100 / 1138; let RATIO = BASE; /* page width / height; a language may set its own ratio */
   const wrap = $('wrap'), box = $('box'), rng = $('rng');
   let cur = null, pf = null, idx = 0, mode = null, timer = 0;
 
@@ -237,11 +238,12 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
       .forEach(([id, t]) => { $(id).setAttribute('aria-label', t); $(id).title = t; });
     rng.setAttribute('aria-label', u.page); $('langs').setAttribute('aria-label', u.lang);
     $('langs').innerHTML = L.map(l => `<button data-l="${esc(l.code)}" aria-pressed="${l.code === cur.code}" title="${esc(l.label)}"><span class="l">${esc(l.label)}</span><span class="s">${esc(l.short)}</span></button>`).join('');
-    $('cards').innerHTML = L.map(l => `<button class="card" data-l="${esc(l.code)}" aria-current="${l.code === cur.code}"><img loading="lazy" src="${esc(src(l.code, 0, 'th'))}" alt="${esc(l.label)}"><span>${esc(l.label)}</span><small>${esc(l.ui.open)} · ${esc(l.pages)} ${esc(l.ui.page.toLowerCase())}</small></button>`).join('');
+    $('cards').innerHTML = L.map(l => `<button class="card" data-l="${esc(l.code)}" aria-current="${l.code === cur.code}"><i><img loading="lazy" src="${esc(src(l.code, 0, 'th'))}" alt="${esc(l.label)}" style="aspect-ratio:${+(l.ratio || BASE)}"></i><span>${esc(l.label)}</span><small>${esc(l.ui.open)} · ${esc(l.pages)} ${esc(l.ui.page.toLowerCase())}</small></button>`).join('');
   };
 
   const build = (code, start) => {
     cur = L.find(l => l.code === code);
+    RATIO = cur.ratio || BASE;
     texts();
     if (pf) { try { pf.destroy(); } catch (e) {} pf = null; }
     wrap.querySelectorAll('.book').forEach(b => b.remove());
@@ -253,7 +255,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
     const first = Math.max(0, Math.min(start || 0, cur.pages - 1));
     el.querySelectorAll('.page img').forEach((img, k) => { if (Math.abs(k - first) <= 5) img.src = img.dataset.src; });
     pf = new St.PageFlip(el, {
-      width: 550, height: 569, size: 'stretch', minWidth: 40, maxWidth: 1400,
+      width: 550, height: Math.round(550 / RATIO), size: 'stretch', minWidth: 40, maxWidth: 1400,
       minHeight: 60, maxHeight: 1450, showCover: true, usePortrait: true, mobileScrollSupport: false,
       maxShadowOpacity: .45, flippingTime: 750, startPage: first, swipeDistance: 25, disableFlipByClick: true
     });
@@ -402,7 +404,7 @@ footer{padding:20px max(5vw,16px) calc(20px + var(--sb));text-align:center;font-
   /* ---------- all pages ---------- */
   const openGrid = () => {
     $('gg').innerHTML = Array.from({length: cur.pages}, (_, i) =>
-      `<button class="th" data-p="${i}" aria-current="${i === idx || (mode === 'spread' && idx > 0 && i === (idx % 2 ? idx + 1 : idx - 1) && i < cur.pages - 1)}"><img loading="lazy" src="${esc(src(cur.code, i, 'th'))}" alt=""><span>${i + 1}</span></button>`).join('');
+      `<button class="th" data-p="${i}" aria-current="${i === idx || (mode === 'spread' && idx > 0 && i === (idx % 2 ? idx + 1 : idx - 1) && i < cur.pages - 1)}"><img loading="lazy" src="${esc(src(cur.code, i, 'th'))}" alt="" style="aspect-ratio:${+RATIO}"><span>${i + 1}</span></button>`).join('');
     $('gp').hidden = false; document.body.style.overflow = 'hidden';
     const c = $('gg').querySelector('[aria-current=true]'); if (c) c.scrollIntoView({block: 'center'});
     $('gpc').focus();

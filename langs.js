@@ -2,7 +2,7 @@
    To add a language (e.g. Chinese), for code "zh":
    1. Put page images in brochures/zh/001.jpg ... (1100px wide), brochures/zh/hd/ (1800px, for zoom)
       and brochures/zh/th/ (240px thumbnails), same numbering as the other languages.
-   2. Add one entry below (a ready template is at the bottom). Switcher, links (#zh) and page update by themselves. */
+   2. Add one entry below. If its pages are not 1100x1138, set ratio: width / height (see zh). Switcher, links (#zh) and page update by themselves. */
 window.BROCHURES = [
   { code: 'vi', label: 'Tiếng Việt', short: 'VI', pages: 86,
     ui: { tag: 'Tinh chọn chuẩn chuyên gia', page: 'Trang', prev: 'Trang trước', next: 'Trang sau',
@@ -31,14 +31,13 @@ window.BROCHURES = [
           zhint: '두 손가락으로 벌리거나, 스크롤 또는 두 번 탭하여 확대하세요. 끌어서 이동합니다.',
           other: '다른 언어 브로슈어', open: '열기', loading: '페이지 불러오는 중…',
           first: '표지', last: '뒤표지' } }
-  /* Chinese template, once images are in brochures/zh/:
-  ,{ code: 'zh', label: '中文', short: 'ZH', pages: 86,
-    ui: { tag: '为全球精英甄选的生活', page: '页', prev: '上一页', next: '下一页',
+  ,{ code: 'zh', label: '中文', short: 'ZH', pages: 44, ratio: 1100 / 778,
+    ui: { tag: '国际精英圈层的理想家园', page: '页', prev: '上一页', next: '下一页',
           full: '全屏', lang: '语言', all: '全部页面', zoom: '放大',
           zin: '放大', zout: '缩小', close: '关闭', reset: '适应屏幕',
           rotate: '横屏查看可获得更大页面。',
           hint: '滑动或拖动页角翻页。双击页面可放大。',
           zhint: '双指缩放、滚动鼠标或双击放大。拖动可移动。',
           other: '其他语言版本', open: '打开', loading: '正在加载…',
-          first: '封面', last: '封底' } } */
+          first: '封面', last: '封底' } }
 ];
